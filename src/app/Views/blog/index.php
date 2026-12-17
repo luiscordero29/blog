@@ -1,0 +1,1 @@
+<?= $this->extend('blog/layout/default') ?>

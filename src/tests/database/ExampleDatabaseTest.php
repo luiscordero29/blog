@@ -1,9 +1,12 @@
 <?php
 
+namespace tests\database;
+
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
-use Tests\Support\Database\Seeds\ExampleSeeder;
-use Tests\Support\Models\ExampleModel;
+use public\tests\database\stdClass;
+use tests\_support\Database\Seeds\ExampleSeeder;
+use tests\_support\Models\ExampleModel;
 
 /**
  * @internal

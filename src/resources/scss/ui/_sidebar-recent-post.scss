@@ -1,0 +1,27 @@
+.sidebar-recent-post {
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: $spacer;
+	
+	& > li {
+		& .title {
+			margin: 0 0 $spacer * .125;
+			font-size: $font-size-base;
+			line-height: $line-height-base * .95;
+			font-weight: $font-weight-semibold;
+			
+			& a {
+				color: var(--#{$prefix}component-color);
+			}
+		}
+		& .date {
+			font-size: $font-size-sm;
+			line-height: $line-height-base * .95;
+			font-weight: $font-weight-semibold;
+			color: rgba(var(--#{$prefix}component-color-rgb), .5);
+		}
+	}
+}

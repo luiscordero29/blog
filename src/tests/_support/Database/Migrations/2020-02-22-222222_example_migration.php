@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Support\Database\Migrations;
+namespace tests\_support\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
 

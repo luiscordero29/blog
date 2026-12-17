@@ -1,8 +1,10 @@
 <?php
 
+namespace tests\unit;
+
 use CodeIgniter\Test\CIUnitTestCase;
 use Config\App;
-use Tests\Support\Libraries\ConfigReader;
+use tests\_support\Libraries\ConfigReader;
 
 /**
  * @internal

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Support\Database\Seeds;
+namespace tests\_support\Database\Seeds;
 
 use CodeIgniter\Database\Seeder;
 

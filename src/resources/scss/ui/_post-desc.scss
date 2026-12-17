@@ -1,0 +1,18 @@
+.post-desc {
+	margin-bottom: $spacer * 2;
+	line-height: $line-height-base * 1.125;
+	color: rgba(var(--#{$prefix}component-color-rgb), .75);
+	
+	& p {
+		margin-bottom: $spacer * 2;
+	}
+	@include media-breakpoint-down(md) {
+		margin-bottom: $spacer * 1.5;
+		font-size: $font-size-sm;
+		line-height: $line-height-base;
+		
+		& p {
+			margin-bottom: $spacer;
+		}
+	}
+}

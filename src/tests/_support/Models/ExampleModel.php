@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Support\Models;
+namespace tests\_support\Models;
 
 use CodeIgniter\Model;
 

@@ -1,0 +1,7 @@
+.post-left-info {
+	width: $spacer * 4;
+	
+	@include media-breakpoint-down(md) {
+		margin-bottom: $spacer * .5;
+	}
+}

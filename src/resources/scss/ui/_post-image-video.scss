@@ -1,0 +1,14 @@
+.post-image,
+.post-video {
+	margin-bottom: $spacer * 1.25;
+	
+	@include media-breakpoint-down(md) {
+		margin-bottom: $spacer;
+	}
+	
+	& .carousel .carousel-inner,
+	& .ratio {
+		border-radius: $border-radius-lg * 1.5;
+		overflow: hidden;
+	}
+}

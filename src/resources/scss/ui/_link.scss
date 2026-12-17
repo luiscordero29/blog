@@ -1,0 +1,9 @@
+a {
+	color: var(--#{$prefix}app-theme);
+	
+	&:hover,
+	&:focus,
+	&:active {
+		color: rgba(var(--#{$prefix}app-theme-rgb), .75);
+	}
+}

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Support\Libraries;
+namespace tests\_support\Libraries;
 
 use Config\App;
 

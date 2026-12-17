@@ -111,3 +111,8 @@ vendor/
 
 # Visual Studio Code
 .vscode/
+
+
+# Not traking
+node_modules
+package-lock.json

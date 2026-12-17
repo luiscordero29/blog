@@ -1,5 +1,7 @@
 <?php
 
+namespace tests\session;
+
 use CodeIgniter\Test\CIUnitTestCase;
 
 /**

@@ -1,0 +1,20 @@
+.section-title {
+	font-size: $font-size-base * 1.15;
+	line-height: $line-height-base;
+	margin: 0 0 $spacer * 1.2;
+	font-weight: $font-weight-bold;
+	color: var(--#{$prefix}component-color);
+	position: relative;
+	display: flex;
+	align-items: center;
+	border-bottom: $border-width solid var(--#{$prefix}border-color);
+	padding-bottom: $spacer * .5;
+	
+	& span {
+		flex: 1;
+	}
+	& a {
+		font-size: $font-size-base;
+		font-weight: $font-weight-base;
+	}
+}
