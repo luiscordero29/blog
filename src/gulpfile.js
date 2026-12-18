@@ -44,9 +44,9 @@ export function cssApp() {
 
 export function fonts() {
 	gulp.src(['node_modules/bootstrap-icons/font/fonts/**'])
-		.pipe(copy(distPath + '/assets/css/fonts', { prefix: 4 }));
+		.pipe(copy(distPath + '/assets/css/'+ theme +'/fonts', { prefix: 4 }));
 	return gulp.src(['node_modules/@fortawesome/fontawesome-free/webfonts/**'])
-		.pipe(copy(distPath + '/assets/webfonts', { prefix: 4 }));
+		.pipe(copy(distPath + '/assets/css/webfonts', { prefix: 4 }));
 };
 
 export function plugins() {
