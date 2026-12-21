@@ -8,104 +8,18 @@
     <meta content="" name="author" />
 
     <!-- ================== BEGIN BASE CSS STYLE ================== -->
-    <link href="../assets/css/blog/vendor.min.css" rel="stylesheet" />
-    <link href="../assets/css/blog/app.min.css" rel="stylesheet" />
+    <link href="<?php echo base_url('/assets/css/blog/vendor.min.css'); ?>" rel="stylesheet" />
+    <link href="<?php echo base_url('assets/css/blog/app.min.css'); ?>" rel="stylesheet" />
     <!-- ================== END core-css ================== -->
 
 </head>
 <body>
-<!-- BEGIN #appTopNav -->
-<div id="appTopNav" class="app-top-nav app-header-fixed-top" data-bs-theme="dark">
-    <!-- BEGIN container -->
-    <div class="container">
-        <div class="d-flex align-items-center">
-            <div class="nav navbar-nav flex-1">
-                <li class="nav-item dropdown dropdown-hover">
-                    <a href="#" data-bs-toggle="dropdown" class="nav-link d-flex gap-2 align-items-center ps-0">
-                        <iconify-icon icon="flag:gb-4x3" class="fs-5"></iconify-icon> English<b class="caret"></b>
-                    </a>
-                    <div class="dropdown-menu">
-                        <a href="#" class="dropdown-item d-flex align-items-center gap-2 fw-semibold small"><iconify-icon icon="flag:gb-4x3" class="fs-5"></iconify-icon> English</a>
-                        <a href="#" class="dropdown-item d-flex align-items-center gap-2 fw-semibold small"><iconify-icon icon="flag:de-4x3" class="fs-5"></iconify-icon> German</a>
-                        <a href="#" class="dropdown-item d-flex align-items-center gap-2 fw-semibold small"><iconify-icon icon="flag:es-4x3" class="fs-5"></iconify-icon> Spanish</a>
-                        <a href="#" class="dropdown-item d-flex align-items-center gap-2 fw-semibold small"><iconify-icon icon="flag:fr-4x3" class="fs-5"></iconify-icon> French</a>
-                        <a href="#" class="dropdown-item d-flex align-items-center gap-2 fw-semibold small"><iconify-icon icon="flag:cn-4x3" class="fs-5"></iconify-icon> Chinese</a>
-                    </div>
-                </li>
-                <li class="nav-item ms-auto ms-lg-0"><a href="#">Customer Care</a></li>
-                <li class="nav-item"><a href="#" class="pe-0">Order Tracker</a></li>
-            </div>
-            <ul class="nav navbar-nav navbar-end d-none d-lg-flex">
-                <li class="nav-item d-lg-block d-none"><a href="#">Career</a></li>
-                <li class="nav-item d-lg-block d-none"><a href="#">Our Forum</a></li>
-                <li class="nav-item d-lg-block d-none"><a href="#">Newsletter</a></li>
-                <li class="nav-item"><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                <li class="nav-item"><a href="#"><i class="fab fa-twitter"></i></a></li>
-                <li class="nav-item"><a href="#"><i class="fab fa-instagram"></i></a></li>
-                <li class="nav-item"><a href="#"><i class="fab fa-dribbble"></i></a></li>
-                <li class="nav-item"><a href="#"><i class="fab fa-google"></i></a></li>
-            </ul>
-        </div>
-    </div>
-    <!-- END container -->
-</div>
-<!-- END #appTopNav -->
-<!-- begin #appHeader -->
-<div id="appHeader" class="app-header app-header-fixed-top navbar navbar-expand-lg">
-    <!-- begin container -->
-    <div class="container">
-        <!-- begin navbar-brand -->
-        <a href="index.html" class="navbar-brand">
-            <span class="brand-logo"></span>
-            <span class="brand-text">
-					COLOR ADMIN
-				</span>
-        </a>
-        <!-- end navbar-brand -->
-        <!-- begin navbar-toggle -->
-        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#header-navbar">
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-        </button>
-        <!-- end navbar-toggle -->
-        <!-- begin navbar-collapse -->
-        <div class="collapse navbar-collapse" id="header-navbar">
-            <ul class="nav navbar-nav ms-lg-auto">
-                <li class="nav-item dropdown">
-                    <a href="#" class="nav-link" data-bs-toggle="dropdown">HOME <b class="caret"></b></a>
-                    <div class="dropdown-menu">
-                        <a class="dropdown-item" href="index_transparent_header.html">Page with Transparent Header</a>
-                        <a class="dropdown-item" href="index_inverse_header.html">Page with Inverse Header</a>
-                        <a class="dropdown-item" href="index.html">Default Header</a>
-                    </div>
-                </li>
-                <li class="nav-item dropdown">
-                    <a href="#" class="nav-link" data-bs-toggle="dropdown">POSTS <b class="caret"></b></a>
-                    <div class="dropdown-menu">
-                        <a class="dropdown-item" href="post_grid.html">Page with Grid View Blog Post</a>
-                        <a class="dropdown-item" href="post_without_sidebar.html">Page without Sidebar</a>
-                    </div>
-                </li>
-                <li class="nav-item"><a href="about_me.html" class="nav-link">ABOUT ME</a></li>
-                <li class="nav-item"><a href="contact_us.html" class="nav-link">CONTACT US</a></li>
-                <li class="nav-item"><a href="https://wrapmarket.com/item/color-admin-admin-template-front-end-WB0N89JMK" class="nav-link">PURCHASE</a></li>
-            </ul>
-        </div>
-        <!-- end navbar-collapse -->
-    </div>
-    <!-- end container -->
-</div>
-<!-- end #appHeader -->
 
-<!-- begin #appPageTitle -->
-<div id="appPageTitle" class="app-page-title has-bg">
-    <div class="bg-cover bg-size-cover bg-position-center" style="background: url(../assets/img/cover/cover-4.jpg)"></div>
-    <div class="container">
-        <h1>Official Color Admin Blog</h1>
-        <p>Blog Concept Front End Page</p>
-    </div>
-</div>
-<!-- end #appPageTitle -->
+<?= $this->include('blog/layout/topnav') ?>
+
+<?= $this->include('blog/layout/header') ?>
+
+<?= $this->include('blog/layout/pagetitle') ?>
 
 <!-- begin #appContent -->
 <div id="appContent" class="content">
@@ -435,64 +349,10 @@
 
 <?= $this->include('blog/layout/footer-copyright') ?>
 
-<!-- BEGIN theme-panel -->
-<div class="app-theme-panel">
-    <a href="javascript:;" data-toggle="app-theme-panel-expand" class="app-theme-collapse-btn"><i class="fa fa-cog"></i></a>
-    <div class="app-theme-panel-content">
-        <div class="app-theme-list">
-            <div class="app-theme-list-item"><a href="javascript:;" class="bg-red" data-theme-class="theme-red" data-toggle="app-theme-selector" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-container="body" data-bs-title="Red" data-original-title="" title=""></a></div>
-            <div class="app-theme-list-item"><a href="javascript:;" class="bg-pink" data-theme-class="theme-pink" data-toggle="app-theme-selector" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-container="body" data-bs-title="Pink" data-original-title="" title=""></a></div>
-            <div class="app-theme-list-item"><a href="javascript:;" class="bg-orange" data-theme-class="theme-orange" data-toggle="app-theme-selector" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-container="body" data-bs-title="Orange" data-original-title="" title=""></a></div>
-            <div class="app-theme-list-item"><a href="javascript:;" class="bg-yellow" data-theme-class="theme-yellow" data-toggle="app-theme-selector" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-container="body" data-bs-title="Yellow" data-original-title="" title=""></a></div>
-            <div class="app-theme-list-item"><a href="javascript:;" class="bg-lime" data-theme-class="theme-lime" data-toggle="app-theme-selector" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-container="body" data-bs-title="Lime" data-original-title="" title=""></a></div>
-            <div class="app-theme-list-item"><a href="javascript:;" class="bg-green" data-theme-class="theme-green" data-toggle="app-theme-selector" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-container="body" data-bs-title="Green" data-original-title="" title=""></a></div>
-            <div class="app-theme-list-item active"><a href="javascript:;" class="bg-teal" data-theme-class="" data-toggle="app-theme-selector" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-container="body" data-bs-title="Default" data-original-title="" title=""></a></div>
-            <div class="app-theme-list-item"><a href="javascript:;" class="bg-cyan" data-theme-class="theme-cyan" data-toggle="app-theme-selector" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-container="body" data-bs-title="Aqua" data-original-title="" title=""></a></div>
-            <div class="app-theme-list-item"><a href="javascript:;" class="bg-blue" data-theme-class="theme-blue" data-toggle="app-theme-selector" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-container="body" data-bs-title="Blue" data-original-title="" title=""></a></div>
-            <div class="app-theme-list-item"><a href="javascript:;" class="bg-purple" data-theme-class="theme-purple" data-toggle="app-theme-selector" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-container="body" data-bs-title="Purple" data-original-title="" title=""></a></div>
-            <div class="app-theme-list-item"><a href="javascript:;" class="bg-indigo" data-theme-class="theme-indigo" data-toggle="app-theme-selector" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-container="body" data-bs-title="Indigo" data-original-title="" title=""></a></div>
-            <div class="app-theme-list-item"><a href="javascript:;" class="bg-gray-500" data-theme-class="theme-gray-500" data-toggle="app-theme-selector" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-container="body" data-bs-title="Gray" data-original-title="" title=""></a></div>
-        </div>
-        <div class="row">
-            <div class="col-9 control-label text-dark fw-bold">
-                <div class="d-flex">Dark Mode <span class="badge bg-primary ms-2 position-relative py-4px px-6px d-flex align-items-center rounded-1">NEW</span></div>
-                <div class="lh-sm fs-12px">
-                    <small class="text-dark opacity-50">
-                        Adjust the appearance to reduce glare and give your eyes a break.
-                    </small>
-                </div>
-            </div>
-            <div class="col-3 d-flex">
-                <div class="form-check form-switch ms-auto mb-0 mt-2px">
-                    <input type="checkbox" class="form-check-input" name="app-theme-dark-mode" id="appThemeDarkMode" value="1" />
-                    <label class="form-check-label" for="appThemeDarkMode"></label>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-9 control-label text-dark fw-bold">
-                <div class="d-flex">RTL Mode <span class="badge bg-primary ms-2 position-relative py-4px px-6px d-flex align-items-center rounded-1">NEW</span></div>
-                <div class="lh-sm fs-12px">
-                    <small class="text-dark opacity-50">
-                        Flip the layout direction to support right-to-left languages.
-                    </small>
-                </div>
-            </div>
-            <div class="col-3 d-flex">
-                <div class="form-check form-switch ms-auto mb-0 mt-2px">
-                    <input type="checkbox" class="form-check-input" name="app-theme-rtl-mode" id="appThemeRtlMode" value="1" />
-                    <label class="form-check-label" for="appThemeRtlMode"></label>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- END theme-panel -->
-
 <!-- ================== BEGIN core-js ================== -->
 <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
-<script src="assets/js/blog/vendor.min.js"></script>
-<script src="assets/js/blog/app.min.js"></script>
+<script src="<?php echo base_url('assets/js/blog/vendor.min.js'); ?>"></script>
+<script src="<?php echo base_url('assets/js/blog/app.min.js'); ?>"></script>
 <!-- ================== END core-js ================== -->
 
 </body>
