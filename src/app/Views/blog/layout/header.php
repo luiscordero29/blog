@@ -3,11 +3,10 @@
     <!-- begin container -->
     <div class="container">
         <!-- begin navbar-brand -->
-        <a href="index.html" class="navbar-brand">
-            <span class="brand-logo"></span>
+        <a href="<?php echo site_url('/'); ?>" class="navbar-brand">
             <span class="brand-text">
-					COLOR ADMIN
-				</span>
+                luiscordero29.com
+            </span>
         </a>
         <!-- end navbar-brand -->
         <!-- begin navbar-toggle -->
@@ -19,24 +18,21 @@
         <!-- begin navbar-collapse -->
         <div class="collapse navbar-collapse" id="header-navbar">
             <ul class="nav navbar-nav ms-lg-auto">
-                <li class="nav-item dropdown">
-                    <a href="#" class="nav-link" data-bs-toggle="dropdown">HOME <b class="caret"></b></a>
-                    <div class="dropdown-menu">
-                        <a class="dropdown-item" href="index_transparent_header.html">Page with Transparent Header</a>
-                        <a class="dropdown-item" href="index_inverse_header.html">Page with Inverse Header</a>
-                        <a class="dropdown-item" href="index.html">Default Header</a>
-                    </div>
+                <li class="nav-item">
+                    <a href="<?php echo site_url('/'); ?>" class="nav-link">
+                        <?php echo lang('Blog.nav-item-blog'); ?>
+                    </a>
                 </li>
-                <li class="nav-item dropdown">
-                    <a href="#" class="nav-link" data-bs-toggle="dropdown">POSTS <b class="caret"></b></a>
-                    <div class="dropdown-menu">
-                        <a class="dropdown-item" href="post_grid.html">Page with Grid View Blog Post</a>
-                        <a class="dropdown-item" href="post_without_sidebar.html">Page without Sidebar</a>
-                    </div>
+                <li class="nav-item">
+                    <a href="<?php echo site_url('/about-me'); ?>" class="nav-link">
+                        <?php echo lang('Blog.nav-item-about'); ?>
+                    </a>
                 </li>
-                <li class="nav-item"><a href="about_me.html" class="nav-link">ABOUT ME</a></li>
-                <li class="nav-item"><a href="contact_us.html" class="nav-link">CONTACT US</a></li>
-                <li class="nav-item"><a href="https://wrapmarket.com/item/color-admin-admin-template-front-end-WB0N89JMK" class="nav-link">PURCHASE</a></li>
+                <li class="nav-item">
+                    <a href="<?php echo site_url('/contact-us'); ?>" class="nav-link">
+                        <?php echo lang('Blog.nav-item-contact'); ?>
+                    </a>
+                </li>
             </ul>
         </div>
         <!-- end navbar-collapse -->

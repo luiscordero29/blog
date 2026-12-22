@@ -8,7 +8,7 @@
             <div class="col-md-3 col-6">
                 <!-- begin section-container -->
                 <div class="section-container">
-                    <h4 class="footer-title">Categories</h4>
+                    <h4 class="footer-title"><?php echo lang('Blog.footer-title-categories'); ?></h4>
                     <ul class="categories">
                         <li><a href="#">Sports</a></li>
                         <li><a href="#">Outdoor Sports</a></li>
@@ -25,7 +25,7 @@
             <div class="col-md-3 col-6">
                 <!-- begin section-container -->
                 <div class="section-container">
-                    <h4 class="footer-title">Archives</h4>
+                    <h4 class="footer-title"><?php echo lang('Blog.footer-title-archives'); ?></h4>
                     <ul class="archives">
                         <li><a href="#">June 2026</a> <span class="total">(102)</span></li>
                         <li><a href="#">May 2026</a> <span class="total">(46)</span></li>
@@ -43,7 +43,7 @@
             <div class="col-md-3 col-6">
                 <!-- begin section-container -->
                 <div class="section-container">
-                    <h4 class="footer-title">Recent Posts</h4>
+                    <h4 class="footer-title"><?php echo lang('Blog.footer-title-recent-post'); ?></h4>
                     <ul class="recent-post">
                         <li>
                             <h4>
@@ -71,15 +71,15 @@
             <!-- begin col-3 -->
             <div class="col-md-3 col-6">
                 <div class="section-container">
-                    <h4 class="footer-title">About Color Admin</h4>
+                    <h4 class="footer-title"><?php echo lang('Blog.footer-title-about-us'); ?></h4>
                     <address>
-                        <strong>Twitter, Inc.</strong><br />
-                        795 Folsom Ave, Suite 600<br />
-                        San Francisco, CA 94107<br />
-                        P: (123) 456-7890<br />
+                        <strong>luiscordero29.com</strong><br />
+                        Berta Correa 2036<br />
+                        Huechuraba, Chile<br />
+                        P: +56 9 7523 1806<br />
                         <br />
-                        <strong>Full Name</strong><br />
-                        <a href="#">first.last@example.com</a>
+                        <strong>Luis Cordero</strong><br />
+                        <a href="mailto:info@luiscordero29.com">info@luiscordero29.com</a>
                     </address>
                 </div>
                 <!-- end section-container -->
