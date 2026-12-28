@@ -1,0 +1,86 @@
+.nav-tabs-overflow {
+	position: relative;
+	overflow: hidden;
+	border-radius: $border-radius-sm $border-radius-sm 0 0;
+	flex: 1;
+	
+	& .nav {
+		&.nav-tabs {
+			display: flex;
+			flex-wrap: nowrap;
+			white-space: nowrap;
+			
+			& .prev-btn {
+				position: absolute;
+				inset-inline-start: 0;
+				top: 0;
+				z-index: 10;
+				display: none !important;
+				opacity: 0;
+				box-shadow: 0 0 $spacer rgba($dark, .25);
+				transition: $transition-base;
+				
+				& a {
+					margin: 0;
+					background: var(--#{$prefix}component-bg);
+					border-start-end-radius: 0;
+					
+					& i {
+						:dir(rtl) & {
+							transform: rotate(180deg);
+						}
+					}
+				}
+				& + .nav-item > .nav-link {
+					border-start-start-radius: 0;
+				}
+			}
+			& .next-btn {
+				position: absolute;
+				inset-inline-end: 0;
+				top: 0;
+				z-index: 10;
+				display: none !important;
+				opacity: 0;
+				box-shadow: 0 0 $spacer rgba($dark, .25);
+				transition: $transition-base;
+				border-start-start-radius: 0;
+				
+				& a {
+					margin: 0;
+					background: var(--#{$prefix}component-bg);
+					border-start-start-radius: 0;
+					
+					& i {
+						:dir(rtl) & {
+							transform: rotate(180deg);
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	&.overflow-end {
+		& .nav {
+			&.nav-tabs{
+				& .next-btn {
+					display: block !important;
+					opacity: 1;
+					background: none;
+				}
+			}
+		}
+	}
+	&.overflow-start {
+		& .nav {
+			&.nav-tabs{
+				& .prev-btn {
+					display: block !important;
+					opacity: 1;
+					background: none;
+				}
+			}
+		}
+	}
+}

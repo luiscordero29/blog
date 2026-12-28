@@ -1,0 +1,128 @@
+.invoice {
+	background: var(--#{$prefix}component-bg);
+	border-radius: $border-radius-lg;
+	
+	& .invoice-company {
+		font-size: $h3-font-size;
+		font-weight: $font-weight-bold;
+		padding: $spacer * 1.5;
+		
+		@include media-breakpoint-down(lg) {
+			padding: $spacer;
+			font-size: $h5-font-size;
+		}
+	}
+	& .invoice-header {
+		padding: $spacer * 1.5;
+		background: var(--#{$prefix}light);
+		display: flex;
+		gap: $spacer * 1.5;
+		
+		& .invoice-header-col {
+			flex: 1;
+		}
+		@include media-breakpoint-down(lg) {
+			flex-direction: column;
+			padding: $spacer;
+			gap: $spacer;
+		}
+	}
+	& .invoice-content {
+		padding: $spacer * 1.5;
+	}
+	& .invoice-price {
+		background: var(--#{$prefix}light);
+		display: flex;
+		
+		@include media-breakpoint-down(lg) {
+		}
+		
+		& small {
+			font-size: $font-size-sm;
+			font-weight: $font-weight-bold;
+			display: block;
+		}
+		& .invoice-price-start {
+			padding: $spacer * 1.5;
+			font-size: $h2-font-size;
+			font-weight: $font-weight-bolder;
+			position: relative;
+			vertical-align: middle;
+			flex: 1;
+			
+			@include media-breakpoint-down(lg) {
+				padding: $spacer;
+				font-size: $h4-font-size;
+			}
+			
+			& .invoice-price-row {
+				display: flex;
+				align-items: center;
+				
+				@include media-breakpoint-down(lg) {
+					gap: $spacer;
+				}
+				
+				& .sub-price {
+					padding: 0 $spacer * 1.5;
+				
+					@include media-breakpoint-down(lg) {
+						padding: 0;
+					}
+				}
+			}
+		}
+		& .invoice-price-end {
+			margin-inline-start: auto;
+			padding: $spacer * 1.5;
+			font-size: $h1-font-size;
+			font-weight: 300;
+			position: relative;
+			vertical-align: bottom;
+			text-align: end;
+			color: var(--#{$prefix}light);
+			background: var(--#{$prefix}dark);
+			min-width: 25%;
+			display: flex;
+			justify-content: flex-end;
+			align-items: center;
+				
+			@include media-breakpoint-down(lg) {
+				padding: $spacer * 1.5 $spacer $spacer;
+				font-size: $h4-font-size;
+			}
+			
+			& small {
+				display: block;
+				position: absolute;
+				top: $spacer;
+				inset-inline-start: $spacer * 1.5;
+				font-size: $font-size-sm;
+				
+				@include media-breakpoint-down(lg) {
+					top: $spacer;
+					inset-inline-start: $spacer;
+				}
+			}
+		}
+	}
+	& .invoice-note {
+		padding: $spacer * 1.5;
+		
+		@include media-breakpoint-down(lg) {
+			font-size: $font-size-sm;
+		}
+	}
+	& .invoice-footer {
+		background: var(--#{$prefix}light);
+		border-bottom-left-radius: $border-radius-lg;
+		border-bottom-right-radius: $border-radius-lg;
+		padding: $spacer * 1.5;
+		color: var(--#{$prefix}body-color);
+		
+		@include media-breakpoint-down(lg) {
+			font-size: $font-size-sm;
+			padding: $spacer;
+		}
+	}
+}

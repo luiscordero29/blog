@@ -1,0 +1,8 @@
+.app-sidebar-fixed {
+	position: initial;
+	
+	& .app-sidebar {
+		position: fixed;
+		bottom: 0;
+	}
+}

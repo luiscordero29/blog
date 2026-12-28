@@ -1,0 +1,30 @@
+@include media-breakpoint-up(lg) {
+	.app-with-hover-sidebar:not(.app-sidebar-minified) {
+		& .app-sidebar:not(.app-sidebar-end) {
+			width: $app-sidebar-width-hover;
+			overflow: hidden;
+			bottom: auto;
+			min-height: 100vh;
+			min-height: 100dvh;
+			transition-property: width, box-shadow;
+			transition-duration: 150ms;
+			box-shadow: inset -12px 6px 12px rgba($black, .14);
+		
+			& .app-sidebar-content {
+				width: $app-sidebar-width;
+			}
+			&:hover {
+				width: $app-sidebar-width;
+				box-shadow: 12px 6px 12px rgba($black, .14);
+			}
+		}
+		& .app-content {
+			margin-inline-start: $app-sidebar-width-hover;
+		}
+		&.app-sidebar-fixed {
+			& .app-sidebar {
+				bottom: 0;
+			}
+		}
+	}
+}

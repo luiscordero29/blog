@@ -1,0 +1,23 @@
+.app-has-scroll {
+	& .app-header {
+		box-shadow: $app-header-box-shadow-scroll;
+	}
+	
+	&.app-with-top-nav {
+		& .app-header {
+			@include media-breakpoint-up(md) {
+				box-shadow: none;
+			}
+		}
+		& .app-top-nav {
+			@include media-breakpoint-up(md) {
+				box-shadow: $app-header-box-shadow-scroll;
+			}
+		}
+	}
+}
+.app-header-shadow {
+	& .app-header {
+		box-shadow: $app-header-box-shadow-scroll;
+	}
+}

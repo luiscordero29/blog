@@ -1,0 +1,139 @@
+.auth {
+	min-height: 100vh;
+	padding: $spacer * .5;
+	display: flex;
+	align-items: center;
+	
+	@include media-breakpoint-down(md) {
+		padding: $spacer * 1.5;
+	}
+	
+	&.auth-classic {
+		& .auth-container {
+			max-width: $auth-classic-container-max-width;
+			margin: 0 auto;
+			position: relative;
+			flex: 1;
+		}
+	}
+	&.auth-with-box {
+		& .auth-container {
+			max-width: rem(520px);
+			margin: 0 auto;
+			position: relative;
+			flex: 1;
+			border-radius: $border-radius-lg * 2;
+			border: 1px solid var(--#{$prefix}border-color);
+			background: var(--#{$prefix}component-bg);
+		}
+		& .auth-content {
+			padding: $spacer * 2;
+		}
+	}
+	&.auth-with-media {
+		& .auth-container {
+			max-width: $auth-with-media-container-max-width;
+			margin: 0 auto;
+			position: relative;
+			flex: 1;
+			border-radius: $border-radius-lg * 2;
+			border: 1px solid var(--#{$prefix}border-color);
+			background: var(--#{$prefix}component-bg);
+			display: flex;
+			
+			@include media-breakpoint-up(lg) {
+				overflow: hidden;
+			}
+			
+			& .auth-media {
+				position: relative;
+				display: none;
+				width: 100%;
+				
+				@include media-breakpoint-up(lg) {
+					width: 50%;
+					display: block;
+				}
+				
+				& .auth-media-img {
+					width: 100%;
+					height: 100%;
+				}
+				& .auth-media-content {
+					padding: $spacer;
+					position: absolute;
+					right: 0;
+					top: 0;
+					bottom: 0;
+					left: 0;
+				}
+			}
+			& .auth-content {
+				width: 100%;
+				
+				@include media-breakpoint-up(lg) {
+					width: 50%;
+				}
+			}
+		}
+	}
+	&.auth-with-cover {
+		& .auth-cover {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			z-index: 1;
+		}
+		& .auth-container {
+			position: relative;
+			z-index: 10;
+			max-width: $auth-with-cover-container-max-width;
+			margin: 0 auto;
+			flex: 1;
+			
+			& .form-control,
+			& .form-select {
+				background: none;
+			}
+			& .form-check-input {
+   			--#{$prefix}form-check-bg: transparent;
+   		}
+		}
+	}
+	&.auth-full-screen {
+		align-items: initial;
+		padding: 0;
+		
+		& .auth-container {
+			max-width: 100%;
+			border-radius: 0;
+			border: 0;
+		}
+		&.auth-with-media {
+			& .auth-container {
+				& .auth-media {
+					@include media-breakpoint-up(lg) {
+						width: 60%;
+					}
+					@include media-breakpoint-up(xl) {
+						width: 75%;
+					}
+				}
+				& .auth-content {
+					display: flex;
+					flex-direction: column;
+					justify-content: center;
+					
+					@include media-breakpoint-up(lg) {
+						width: 40%;
+					}
+					@include media-breakpoint-up(xl) {
+						width: 30%;
+					}
+				}
+			}
+		}
+	}
+}

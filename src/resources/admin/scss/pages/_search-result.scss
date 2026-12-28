@@ -1,0 +1,118 @@
+.search-result {
+	& .search-input {
+		position: relative;
+		max-width: rem(720px);
+		margin-bottom: $spacer;
+		
+		& .form-control {
+			height: rem(48px);
+		}
+	}
+	& .search-close {
+		position: absolute;
+		top: 50%;
+		margin-top: rem(-13px);
+		width: rem(26px);
+		height: rem(26px);
+		text-align: center;
+		font-size: rem(20px);
+		padding: 0;
+		color: rgba(var(--#{$prefix}body-color-rgb), .5);
+		background: rgba(var(--#{$prefix}body-color-rgb), .15);
+		text-decoration: none;
+		border-radius: rem(30px);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		inset-inline-end: rem(12px);
+		
+		&:hover,
+		&:focus{ 
+			text-decoration: none;
+			background: rgba(var(--#{$prefix}body-color-rgb), .25);
+			color: rgba(var(--#{$prefix}body-color-rgb), .75);
+		}	
+	}
+	& .search-tab {
+		list-style-type: none;
+		margin: 0 ($app-content-padding-x * -1);
+		padding: 0 $app-content-padding-x;
+		border-bottom: 1px solid var(--#{$prefix}border-color);
+		white-space: nowrap;
+		display: flex;
+		gap: $spacer * .5;
+		
+		@include media-breakpoint-down(md) {
+			margin: 0 $spacer * -1;
+			padding: 0 $spacer;
+			overflow: scroll;
+		}
+		
+		& .search-tab-item {
+			& .search-tab-link {
+				display: block;
+				padding: $spacer * .5 $spacer * .75;
+				text-decoration: none;
+				color: rgba(var(--#{$prefix}body-color-rgb), .5);
+				border-bottom: 2px solid transparent;
+				font-weight: $font-weight-semibold;
+				margin-bottom: -1px;
+				
+				&:hover,
+				&:focus {
+					color: rgba(var(--#{$prefix}body-color-rgb), 1);
+					border-bottom-color: var(--#{$prefix}body-color);
+				}
+				&.active {
+					font-weight: $font-weight-bold;
+					color: var(--#{$prefix}body-color);
+					border-bottom-color: var(--#{$prefix}theme);
+				}
+			}
+		}
+	}
+	& .search-result-list {
+		list-style-type: none;
+		margin: 0;
+		padding: 0;
+		
+		& .search-result-item {
+			padding: $spacer * 1.5 0;
+			display: flex;
+			gap: $spacer * 1.5;
+			
+			&:last-child {
+				border-bottom: 1px solid var(--#{$prefix}border-color);
+			}
+			& + .search-result-item {
+				border-top: 1px solid var(--#{$prefix}border-color);
+			}
+			& .search-result-media {
+				width: rem(160px);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				
+				@include media-breakpoint-down(md) {
+					width: rem(80px);
+				}
+				
+				& img {
+					max-width: 100%;
+					max-height: 100%;
+				}
+			}
+			& .search-result-content {
+				flex: 1;
+				
+				& a {
+					text-decoration: none;
+		
+					&:hover {
+						text-decoration: underline;
+					}
+				}
+			}
+		}
+	}
+}

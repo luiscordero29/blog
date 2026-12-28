@@ -1,0 +1,101 @@
+body .dropzone {
+	border: 1px dashed var(--#{$prefix}component-border-color);
+	background: none !important;
+	
+	& .dz-message {
+		font-weight: $font-weight-light !important;
+		color: inherit !important;
+		font-size: $h2-font-size !important;
+		text-align: center !important;
+		margin: $spacer * 2 0 !important;
+		
+		& .dz-note {
+			font-size: $font-size-base !important;
+			font-weight: normal !important;
+			display: block !important;
+			color: rgba(var(--#{$prefix}body-color-rgb), .5);
+		}
+	}
+	
+	& .dz-preview {
+		& .dz-image {
+			border-radius: $border-radius !important;
+		}
+		& .dz-error-message {
+			background: $danger !important;
+			
+			&:after {
+				border-bottom-color: $danger !important;
+			}
+		}
+		& .dz-details {
+			& .dz-size,
+			& .dz-filename {
+				& span {
+					display: block;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					background: none !important;
+				}
+			}
+		}
+		& .dz-error-mark {
+			z-index: 1020 !important;
+			
+			&:before {
+				content: '\f00d';
+				width: rem(54px);
+				height: rem(54px);
+				background: lighten($dark, 60%);
+				font-size: rem(28px);
+				color: lighten($dark, 30%);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				border-radius: $border-radius * 10;
+				
+				@include fontawesome();
+			}
+			&:hover,
+			&:focus {
+				&:before {
+					background: lighten($dark, 45%);
+					color: lighten($dark, 15%);
+				}
+			}
+			& svg {
+				display: none !important;
+			}
+		}
+		&.dz-file-preview {
+			& .dz-image {
+				background: $light !important;
+				border-radius: $border-radius !important;
+			}
+		}
+		&.dz-image-preview {
+			background: none !important;
+		}
+	}
+	&.dz-clickable {
+		&:hover,
+		&:focus {
+			background: var(--#{$prefix}light) !important;
+		}
+		
+		& .dz-message {
+			cursor: pointer;
+			
+			& * {
+				cursor: pointer;
+			}
+		}
+		
+		&.dz-started {
+			&:hover,
+			&:focus {
+				background: none !important;
+			}
+		}
+	}
+}

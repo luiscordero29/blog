@@ -1,0 +1,183 @@
+.file-tree {
+	position: relative;
+	
+	& .file-node {
+		position: relative;
+		padding-inline-start: $spacer;
+		
+		& .file-link {
+			text-decoration: none;
+			padding: $spacer * .25 $spacer * .25;
+			color: rgba(var(--#{$prefix}body-text-rgb), .75);
+			position: relative;
+			border-radius: $border-radius;
+			display: flex;
+			font-weight: $font-weight-semibold;
+			
+			& > * {
+				&:hover,
+				&:focus {
+					opacity: .75;
+				}
+			}
+			
+			& .file-info {
+				display: flex;
+				flex: 1;
+			}
+			& .file-icon {
+				font-size: rem(20px);
+				width: rem(20px);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				margin-inline-end: $spacer * .35;
+			}
+			& .file-text {
+				flex: 1;
+			}
+		}
+		&.has-sub {
+			& .file-node {
+				padding-inline-start: $spacer * 1.5;
+			}
+			& > .file-link {
+				& .file-arrow:before {
+					content: '\2b';
+					position: absolute;
+					top: 50%;
+					margin-top: $font-size-base * $line-height-base * -.5;
+					width: rem(12px);
+					display: flex;
+					justify-content: center;
+					inset-inline-start: $spacer * -1;
+					
+					@include fontawesome();
+				}
+			}
+			&.expand {
+				& > .file-tree {
+					display: block;
+				}
+				& > .file-link {
+					& .file-arrow:before {
+						content: '\f068';
+					}
+				}
+			}
+		}
+		&.selected {
+			& > .file-link {
+				font-weight: $font-weight-bolder;
+				color: var(--#{$prefix}body-text);
+				
+				& > .file-info {
+					opacity: 1;
+				}
+			}
+		}
+	}
+	& .file-tree {
+		display: none;
+	}
+}
+
+.file-manager {
+	--#{$prefix}file-manager-sidebar-width: #{rem(260px)};
+	--#{$prefix}file-manager-mobile-sidebar-margin: #{rem(-260px)};
+	
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	position: relative;
+	
+	& .file-manager-toolbar {
+		background: var(--#{$prefix}light);
+		padding: $spacer * .25;
+		display: flex;
+		flex-wrap: nowrap;
+		overflow: scroll;
+		white-space: nowrap;
+		
+		@include media-breakpoint-down(lg) {
+			overflow: scroll;
+			flex-wrap: nowrap;
+			white-space: nowrap;
+		}
+	}
+	& .file-manager-container {
+		display: flex;
+		flex: 1;
+		overflow: hidden;
+		position: relative;
+		gap: $spacer * 1.5;
+		padding: $spacer;
+		
+		& .file-manager-sidebar {
+			display: flex;
+			flex-direction: column;
+			gap: $spacer;
+			width: var(--#{$prefix}file-manager-sidebar-width);
+			min-width: var(--#{$prefix}file-manager-sidebar-width);
+			
+			@include media-breakpoint-down(lg) {
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				background: var(--#{$prefix}component-bg);
+				z-index: 10;
+				transition: $transition-base;
+				inset-inline-start: var(--#{$prefix}file-manager-mobile-sidebar-margin);
+				padding: $spacer;
+				box-shadow: $box-shadow-lg;
+			}
+			
+			& .file-manager-sidebar-mobile-toggler {
+				position: absolute;
+				top: $spacer;
+				width: $spacer * 2;
+				inset-inline-start: 100%;
+				
+				& .btn {
+					background: var(--#{$prefix}component-bg);
+					color: var(--#{$prefix}component-color);
+					border-radius: 0;
+					padding: $spacer * .5 $spacer * .65;
+					box-shadow: $box-shadow;
+					transition: $transition-base;
+					border-top-right-radius: $border-radius;
+					border-bottom-right-radius: $border-radius;
+				}
+				@include media-breakpoint-up(lg) {
+					display: none;
+				}
+			}
+			
+			& .file-manager-sidebar-content {
+				flex: 1;
+				overflow: hidden;
+			}
+		}
+		& .file-manager-content {
+			flex: 1;
+			
+			@include media-breakpoint-down(md) {
+				overflow: scroll;
+				flex-wrap: nowrap;
+			}
+		}
+	}
+	&.file-manager-sidebar-mobile-toggled {
+		& .file-manager-sidebar {
+			inset-inline-start: 0;
+			
+			& .file-manager-sidebar-mobile-toggler {
+				& .btn {
+					@include media-breakpoint-down(lg) {
+						box-shadow: none;
+					}
+				}
+			}
+		}
+	}
+}

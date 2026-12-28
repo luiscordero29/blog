@@ -1,0 +1,70 @@
+.app-boxed-layout {
+	min-height: 100vh;
+	min-height: 100dvh;
+	background-image: $app-boxed-layout-bg-cover;
+	
+	& .app-top-nav {
+		width: 100%;
+		
+		@media (min-width: $app-boxed-layout-width) {
+			overflow: hidden;
+			max-width: $app-boxed-layout-width;
+			inset-inline-start: 50%;
+			margin-inline-start: $app-boxed-layout-width * -.5;
+		}
+		@include media-breakpoint-up(lg) {
+			& .menu > .menu-item > .menu-submenu {
+				position: fixed;
+				top: auto;
+				inset-inline-start: auto;
+				inset-inline-end: auto;
+				margin-top: $spacer * .3;
+			}
+		}
+		@include media-breakpoint-down(sm) {
+			position: relative;
+			inset-inline-start: 0;
+			margin: 0;
+		}
+	}
+	& .pace {
+		& .pace-progress {
+			top: 0;
+		}
+		& .pace-activity {
+			top: rem(13px);
+		}
+	}
+	& .app {
+		max-width: $app-boxed-layout-width;
+		width: 100%;
+		margin: 0 auto;
+		min-height: 100%;
+		background: var(--#{$prefix}body-bg);
+		box-shadow: 0 0px 30px rgba($black, .5);
+		
+		& .app-content {
+			background-color: var(--#{$prefix}body-bg);
+		}
+	}
+	& .app-header {
+		max-width: $app-boxed-layout-width;
+		width: 100%;
+		inset-inline-end: auto;
+		inset-inline-start: auto;
+	}
+	& .app-sidebar {
+		@include media-breakpoint-up(lg) {
+			inset-inline-start: auto;
+			inset-inline-end: auto;
+		}
+	}
+}
+@media (max-width: $app-boxed-layout-width) {
+	.boxed-layout {
+		& .app-top-menu {
+			inset-inline-start: 0;
+			margin-inline-start: 0;
+		}
+	}
+}

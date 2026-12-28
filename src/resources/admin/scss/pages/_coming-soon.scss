@@ -1,0 +1,192 @@
+.coming-soon {
+	min-height: 100vh;
+	min-height: 100dvh;
+	background: var(--#{$prefix}component-bg);
+	display: flex;
+	flex-direction: column;
+	
+	& .brand {
+		font-size: $h1-font-size;
+		font-weight: $font-weight-light;
+		line-height: $headings-line-height;
+		margin-bottom: $spacer * .5;
+		color: $white;
+		text-align: center;
+		
+		@include media-breakpoint-down(md) {
+			font-size: $h2-font-size;
+		}
+		
+		& .logo {
+			width: $spacer * 3;
+			height: $spacer * 3;
+			background: var(--#{$prefix}app-theme-gradient);
+			position: relative;
+			display: block;
+			margin: 0 auto $spacer * .75;
+			border-radius: $border-radius-lg * 1.25;
+			overflow: hidden;
+			
+			@include media-breakpoint-down(md) {
+				width: $spacer * 2.5;
+				height: $spacer * 2.5;
+			}
+			
+			&:before {
+				content: '';
+				position: absolute;
+				left: 0;
+				top: 0;
+				right: 0;
+				bottom: 0;
+				width: $spacer * 3;
+				height: $spacer * 3;
+				border: $spacer * 1.5 solid transparent;
+				border-color: transparent rgba(var(--#{$prefix}body-color-rgb), .3) rgba(var(--#{$prefix}body-color-rgb), .6);
+				
+				@include media-breakpoint-down(md) {
+					border-width: $spacer * 1.25;
+					width: $spacer * 2.5;
+					height: $spacer * 2.5;
+				}
+			}
+		}	
+	}
+	& .coming-soon-header {
+		background: $app-coming-soon-bg-cover;
+		background-size: cover;
+		background-repeat: no-repeat;
+		padding: $spacer * 6 $spacer * 3 $spacer * 3;
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		
+		@include media-breakpoint-down(md) {
+			min-height: 50vh;
+			min-height: 50dvh;
+			padding: $spacer * 3 $spacer * 2;
+			justify-content: end;
+		}
+		@include media-breakpoint-down(sm) {
+			padding: $spacer * 2 $spacer;
+		}
+		
+		& .desc {
+			position: relative;
+			z-index: 10;
+			text-align: center;
+			font-size: $font-size-base;
+			color: rgba($white, .5);
+			margin-bottom: $spacer * 2;
+		
+			@include media-breakpoint-down(md) {
+				font-size: $font-size-base;
+				margin-bottom: $spacer;
+			}
+		}
+		& .timer {
+			position: relative;
+			z-index: 10;
+			
+			& .is-countdown {
+				background: none;
+				border: none;
+				margin: 0 auto;
+				width: rem(520px);
+				
+				@include media-breakpoint-down(lg) {
+					width: rem(480px);
+				}
+				@include media-breakpoint-down(md) {
+					width: auto;
+					max-width: rem(400px);
+				}
+				
+				& .countdown-row {
+					display: flex;
+					flex-wrap: wrap;
+					gap: $spacer * 1;
+					
+					@include media-breakpoint-down(md) {
+						gap: $spacer * .5;
+					}
+				}
+				& .countdown-section {
+					float: none;
+					background: rgba($white, .15);
+					padding: $spacer $spacer * .5;
+					border-radius: $border-radius-lg * 1.5;
+					flex: 1;
+					backdrop-filter: blur(3px);
+					
+					& .countdown-amount {
+						font-size: $font-size-lg * 2;
+						color: $white;
+						
+						@include media-breakpoint-down(md) {
+							font-size: $font-size-lg * 1.5;
+						}
+					}
+					& .countdown-period {
+						font-size: $font-size-base;
+						color: rgba($white, .5);
+						
+						@include media-breakpoint-down(md) {
+							font-size: $font-size-base * .75;
+						}
+					}
+				}
+			}
+		}
+		& .brand {
+			position: relative;
+			z-index: 10;
+		}
+		& .bg-cover {
+			background: linear-gradient(to bottom, rgba($black, .65) 0%,rgba($black, .85) 100%);
+			position: absolute;
+			inset-inline-end: 0;
+			top: 0;
+			inset-inline-start: 0;
+			bottom: 0;
+			z-index: 0;
+		}
+	}
+	& .coming-soon-content {
+		color: var(--#{$prefix}component-color);
+		text-align: center;
+		padding: $spacer * 2;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		min-height: 40vh;
+		min-height: 40dvh;
+		
+		@include media-breakpoint-down(md) {
+			min-height: 50vh;
+			min-height: 50dvh;
+			padding: $spacer * 2;
+		}
+		@include media-breakpoint-down(sm) {
+			padding: $spacer * 1.5 $spacer;
+		}
+		
+		& .desc {
+			margin-bottom: $spacer;
+			font-size: $font-size-base;
+			
+			@include media-breakpoint-down(md) {
+				font-size: $font-size-base;
+			}
+		}
+		& .form {
+			width: rem(420px);
+			margin-left: auto;
+			margin-right: auto;
+			
+			@include media-breakpoint-down(md) {
+				width: auto;
+			}
+		}
+	}
+}

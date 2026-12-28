@@ -1,0 +1,184 @@
+.fc {
+	:dir(rtl) & {
+		direction: rtl;
+	}
+	
+	& .fc-toolbar.fc-header-toolbar {
+		margin: 0 0 $spacer * 1.25;
+		padding: 0;
+		
+		@include media-breakpoint-down(xl) {
+			flex-direction: column;
+			align-items: start;
+			gap: $spacer * .5;
+			margin-bottom: $spacer * .75;
+			
+			& .fc-toolbar-chunk:last-child {
+				position: absolute;
+				top: 0;
+			}
+		}
+		& .btn {
+			--#{$prefix}btn-color: #{$black};
+			--#{$prefix}btn-bg: #{$white};
+			--#{$prefix}btn-border-color: #{$white};
+			--#{$prefix}btn-hover-color: #{$black};
+			--#{$prefix}btn-hover-bg: #{$light};
+			--#{$prefix}btn-hover-border-color: #{$light};
+			--#{$prefix}btn-active-color: #{$black};
+			--#{$prefix}btn-active-bg: #{$light};
+			--#{$prefix}btn-active-border-color: #{$light};
+			--#{$prefix}btn-disabled-color: #{$black};
+			--#{$prefix}btn-disabled-bg: #{tint-color($gray-100, 25%)};
+			--#{$prefix}btn-disabled-border-color: #{tint-color($gray-100, 25%)};
+			
+			& + .btn {
+				border-inline-start-color: #{$light};
+			}
+		}
+	}
+	& .fc-toolbar-title {
+		font-size: $h3-font-size;
+	}
+	& .fc-view {
+		--fc-small-font-size: #{$font-size-sm};
+		
+		& table {
+			& > :not(caption) > * {
+				border-width: 1px 0;
+				border-color: var(--#{$prefix}component-table-border-color);
+			
+				& > * {
+					border-width: 0 1px;
+					border-color: var(--#{$prefix}component-table-border-color);
+					
+					&.fc-timegrid-divider {
+						background: var(--#{$prefix}component-table-border-color);
+					}
+				}
+			}
+		}
+		& .fc-event {
+			&:not(.fc-h-event) {
+				&:hover {
+					background-color: #{rgba(var(--#{$prefix}component-color-rgb), .1)};
+					border-color: #{rgba(var(--#{$prefix}component-color-rgb), .1)};
+				}
+			}
+			&.fc-h-event {
+				background: $blue;
+				border-color: $blue;
+			}
+		}
+		& a {
+			text-decoration: none;
+		}
+	}
+	& .fc-event-dragging {
+		background-color: $gray-500 !important;
+		border-color: $gray-500 !important;
+	}
+	& .fc-timegrid-event-harness-inset .fc-timegrid-event, 
+	& .fc-timegrid-event.fc-event-mirror, 
+	& .fc-timegrid-more-link {
+		box-shadow: none;
+	}
+}
+
+
+@if $enable-dark-mode {
+  @include color-mode(dark, true) {
+		.fc {
+			& .fc-header-toolbar .btn {
+				--#{$prefix}btn-color: #{$white};
+				--#{$prefix}btn-bg: #{$gray-600};
+				--#{$prefix}btn-border-color: #{$gray-600};
+				--#{$prefix}btn-hover-color: #{$white};
+				--#{$prefix}btn-hover-bg: #{$gray-700};
+				--#{$prefix}btn-hover-border-color: #{$gray-700};
+				--#{$prefix}btn-active-color: #{$white};
+				--#{$prefix}btn-active-bg: #{$gray-700};
+				--#{$prefix}btn-active-border-color: #{$gray-700};
+				--#{$prefix}btn-disabled-color: #{$black};
+				--#{$prefix}btn-disabled-bg: #{$gray-600};
+				--#{$prefix}btn-disabled-border-color: #{$gray-600};
+				
+				& + .btn {
+					border-inline-start-color: #{$gray-700};
+				}
+			}
+		}
+  }
+}
+.fc-event-list .fc-event {
+	color: var(--#{$prefix}component-color);
+	font-size: $font-size-base;
+	line-height: $line-height-sm;
+	font-weight: $font-weight-semibold;
+	position: relative;
+	background: var(--#{$prefix}component-bg);
+	margin-bottom: $spacer * .5;
+	border-radius: $border-radius;
+	display: flex;
+	overflow: hidden;
+	
+	:dir(ltr) & {
+		padding: $spacer * .5 $spacer $spacer * .5 $spacer * 2.5;
+	}
+	:dir(rtl) & {
+		padding: $spacer * .5 $spacer * 2.5 $spacer * .5 $spacer;
+	}
+	
+	& + .fc-event {
+		margin-top: 0;
+	}
+	& .fc-event-text {
+		flex: 1;
+	}
+	& .fc-event-icon {
+		display: flex;
+		align-items: center;
+	}
+	&.ui-draggable-dragging {
+		border: 1px solid var(--#{$prefix}component-table-border-color);
+	}
+	&:before {
+		content: '\f0b2';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: $spacer * 2;
+		text-align: center;
+		font-size: $font-size-lg;
+		color: rgba(var(--#{$prefix}component-color-rgb), .5);
+		background: var(--#{$prefix}light);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		inset-inline-start: 0;
+		
+		@include fontawesome();
+	}
+	&:hover,
+	&:focus {
+		cursor: pointer;
+		background: var(--#{$prefix}component-bg);
+		
+		&:before {
+			color: var(--#{$prefix}component-color);
+		}
+	}
+}
+.fc-event.fc-event-dragging {
+	background: $white;
+	position: relative;
+	padding: $spacer * .5 $spacer;
+	box-shadow: $box-shadow-lg;
+	display: flex;
+	align-items: center;
+	border-radius: $border-radius;
+	
+	& .fc-event-text {
+		flex: 1;
+	}
+}

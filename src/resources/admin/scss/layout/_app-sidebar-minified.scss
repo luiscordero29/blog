@@ -1,0 +1,71 @@
+.app-sidebar-minified:not(.app-without-sidebar) {
+	& .app-sidebar:not(.app-sidebar-end) {
+		width: $app-sidebar-width-minified;
+		
+		& .menu {
+			padding: $spacer * .95 $spacer * .5;
+			
+			& > .menu-item {
+				& > .menu-link {
+					padding: $spacer * .65 $spacer * .5;
+					justify-content: center;
+					
+					& .menu-text,
+					& .menu-label,
+					& .menu-badge {
+						display: none;
+					}
+					& .menu-icon {
+						margin: 0;
+					}
+					& .menu-icon-img {
+						margin: 0;
+					}
+				}
+				&.has-sub > .menu-submenu {
+					display: none !important;
+				}
+			}
+		}
+		& .menu-profile,
+		& .menu-header,
+		& .menu-search {
+			display: none !important;
+		}
+		& .menu-caret {
+			position: absolute;
+			inset-inline-end: $spacer * -.125;
+			font-size: $font-size-base * .75;
+			
+			&:before {
+				transform: rotate(0deg) !important;
+			}
+		}
+		& .os-scrollbar {
+			display: none !important;
+		}
+	}
+	& .app-sidebar-minify-btn {
+		margin: $spacer * .5 auto;
+		
+		& i {
+			&:before {
+				content: '\f101';
+			}
+		}
+	}
+	& .app-content {
+		@include media-breakpoint-up(lg) {
+			margin-inline-start: $app-sidebar-width-minified;
+		}
+	}
+	
+	&.app-with-end-sidebar {
+		& .app-content {
+			@include media-breakpoint-up(lg) {
+				margin-inline-end: $app-sidebar-width-minified;
+				margin-inline-start: auto;
+			}
+		}
+	}
+}

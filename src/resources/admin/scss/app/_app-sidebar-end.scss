@@ -1,0 +1,5 @@
+.app-sidebar-end {
+	&.app-sidebar {
+		inset-inline-end: -$app-sidebar-width;
+	}
+}

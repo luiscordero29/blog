@@ -1,0 +1,50 @@
+@mixin helper-size($className, $classProperty) {
+	// 1px to 5px (fine range)
+	@for $i from 1 through 10 {
+		.#{$className}-#{$i}px {
+			#{$classProperty}: #{$i}px !important;
+		}
+	}
+
+	// 10px to 95px (every 5px)
+	@for $i from 2 through 19 {
+		$classInt: $i * 5;
+		.#{$className}-#{$classInt}px {
+			#{$classProperty}: #{$classInt}px !important;
+		}
+	}
+
+	// 0px to 600px (every 50px)
+	@for $i from 0 through 12 {
+		$classInt: $i * 50;
+		.#{$className}-#{$classInt}px {
+			#{$classProperty}: #{$classInt}px !important;
+		}
+	}
+
+	// Responsive variants
+	@each $breakpoint, $value in $grid-breakpoints {
+		@include media-breakpoint-up($breakpoint) {
+			// 1px to 5px
+			@for $i from 1 through 5 {
+				.#{$className}-#{$breakpoint}-#{$i}px {
+					#{$classProperty}: #{$i}px !important;
+				}
+			}
+			// 10px to 95px (every 5px)
+			@for $i from 2 through 19 {
+				$classInt: $i * 5;
+				.#{$className}-#{$breakpoint}-#{$classInt}px {
+					#{$classProperty}: #{$classInt}px !important;
+				}
+			}
+			// 0px to 600px (every 50px)
+			@for $i from 0 through 12 {
+				$classInt: $i * 50;
+				.#{$className}-#{$breakpoint}-#{$classInt}px {
+					#{$classProperty}: #{$classInt}px !important;
+				}
+			}
+		}
+	}
+}

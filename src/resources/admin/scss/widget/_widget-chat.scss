@@ -1,0 +1,88 @@
+.widget-chat {
+	margin: 0;
+	padding: 0;
+	
+	& .widget-chat-item {
+		display: flex;
+		align-items: flex-end;
+		
+		& + .widget-chat-item {
+			margin-top: $spacer;
+		}
+		& > div + div {
+			padding-inline-start: $spacer;
+		}
+	}
+	& .widget-chat-date {
+		font-size: $font-size-sm;
+		font-weight: $font-weight-bold;
+		color: var(--#{$prefix}body-color);
+		padding: $spacer * 1.25 $spacer $spacer * .75;
+		text-align: center;
+	}
+	& .widget-chat-content {
+		flex: 1;
+	}
+	& .widget-chat-name,
+	& .widget-chat-status {
+		font-size: $font-size-sm;
+		font-weight: $font-weight-bold;
+		color: var(--#{$prefix}secondary);
+		line-height: 1.25rem;
+		margin: $spacer * .15 0;
+		padding: 0 $spacer * .75;
+	}
+	& .widget-chat-media {
+		width: rem(28px);
+		
+		& img {
+			max-width: 100%;
+			display: block;
+			
+			@include border-radius(28px);
+		}
+	}
+	& .widget-chat-message {
+		background: var(--#{$prefix}component-bg);
+		padding: $spacer * .5 $spacer * .75;
+		display: inline-block;
+		position: relative;
+		border-radius: $border-radius-lg * 1.25;
+		font-weight: $font-weight-semibold;
+		max-width: 75%;
+		
+		& + .widget-chat-message {
+			margin-top: $spacer * .25;
+		}
+		&.last {
+			&:before {
+				content: '';
+				border: rem(5px) solid transparent;
+				border-bottom-color: var(--#{$prefix}component-bg);
+				position: absolute;
+				bottom: rem(6px);
+				inset-inline-start: rem(-6px);
+				border-inline-end-color: var(--#{$prefix}component-bg);
+			}
+		}
+	}
+	& .reply {
+		justify-content: flex-end;
+		
+		& .widget-chat-content {
+			text-align: end;
+		}
+		& .widget-chat-message {
+			background: var(--#{$prefix}component-active-bg);
+			color: var(--#{$prefix}component-active-color);
+			
+			&.last:before {
+				border-color: transparent;
+				border-bottom-color: var(--#{$prefix}component-active-bg);
+				border-inline-start-color: var(--#{$prefix}component-active-bg);
+				inset-inline-start: auto;
+				inset-inline-end: rem(-6px);
+			}
+		}
+	}
+}

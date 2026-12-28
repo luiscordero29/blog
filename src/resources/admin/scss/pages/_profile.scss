@@ -1,0 +1,195 @@
+.profile {
+	& .profile-header {
+		position: relative;
+	
+		& .profile-header-cover {
+			background: $app-profile-bg-cover;
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+			height: rem(170px);
+			position: relative;
+			
+			@include media-breakpoint-down(md) {
+				height: rem(100px);
+			}
+		
+			&:before {
+				content: '';
+				position: absolute;
+				top: 0;
+				inset-inline-start: 0;
+				inset-inline-end: 0;
+				bottom: 0;
+				background: rgba($gray-900, .35);
+			}
+		}
+		& .profile-header-content {
+			position: relative;
+			padding: 0 $app-content-padding-x;
+			display: flex;
+			align-items: flex-end;
+			
+			@include media-breakpoint-down(md) {
+				display: block;
+				padding: 0 $app-content-padding-x-sm;
+			}
+			
+			& .profile-header-img {
+				width: rem(220px);
+				height: rem(220px);
+				overflow: hidden;
+				z-index: 10;
+				margin-top: rem(-140px);
+				padding: $spacer * .25;
+				background: $white;
+				border-radius: $border-radius-lg;
+				
+				@include media-breakpoint-down(md) {
+					width: rem(70px);
+					height: rem(70px);
+					margin: rem(-60px) 0 0;
+				}
+				
+				& img {
+					width: 100%;
+					height: 100%;
+					border-radius: $border-radius;
+				}
+			}
+			& .profile-header-tab {
+				position: relative;
+				flex: 1;
+				margin-inline-start: $app-content-padding-x;
+				gap: $spacer * .5;
+				
+				@include media-breakpoint-down(md) {
+					margin: rem(-10px) (-$app-content-padding-x-sm) 0;
+					padding: 0 $app-content-padding-x-sm;
+					overflow: scroll;
+					display: flex;
+					flex-wrap: nowrap;
+				}
+		
+				& .nav-item {
+					& .nav-link {
+						padding: $spacer * .75 $spacer $spacer * .5;
+						text-align: center;
+						
+						@include media-breakpoint-down(md) {
+							padding: $spacer * .75 $spacer $spacer * .5;
+						}
+						
+						& .nav-field {
+							font-weight: $font-weight-bold;
+						}
+						& .nav-value {
+							font-size: $h4-font-size;
+							font-weight: $font-weight-semibold;
+							
+							@include media-breakpoint-down(md) {
+								font-size: $h5-font-size;
+							}
+						}
+						&.active {
+							color: var(--#{$prefix}body-color);
+							border-color: var(--#{$prefix}body-color);
+							
+							@include media-breakpoint-down(md) {
+								background: none;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	& .profile-container {
+		padding: $app-content-padding-y $app-content-padding-x;
+		display: flex;
+		gap: $app-content-padding-x;
+		
+		@include media-breakpoint-down(md) {
+			padding: $app-content-padding-y-sm $app-content-padding-x-sm;
+		}
+		
+		& .profile-sidebar {
+			width: rem(220px);
+			
+			@include media-breakpoint-down(md) {
+				display: none;
+			}
+		}
+		& .profile-content {
+			flex: 1;
+			
+			@include media-breakpoint-down(md) {
+				padding-inline-start: 0;
+			}
+		}
+	}
+	& .profile-img-list {
+		list-style-type: none;
+		margin: rem-default(-1px) (($card-spacer-x * -1) + rem-default(-1px));
+		padding: 0;
+		
+		@include clearfix();
+		
+		& .profile-img-list-item {
+			width: 25%;
+			padding: rem(1px);
+			float: left;
+			
+			:dir(rtl) & {
+				float: right;
+			}
+			
+			&.main {
+				width: 50%;
+			}
+			& .profile-img-list-link {
+				display: block;
+				padding-top: 75%;
+				overflow: hidden;
+				position: relative;
+				
+				& img,
+				& .profile-img-content {
+					position: absolute;
+					top: 0;
+					inset-inline-start: 0;
+					inset-inline-end: 0;
+					bottom: 0;
+					max-width: 100%;
+					background-size: cover;
+					background-position: center;
+					background-repeat: no-repeat;
+					
+					&:before {
+						content: '';
+						position: absolute;
+						top: 0;
+						inset-inline-start: 0;
+						inset-inline-end: 0;
+						bottom: 0;
+						border: 1px solid rgba($gray-800, .15);
+					}
+				}
+			}
+			&.with-number {
+				& .profile-img-number {
+					position: absolute;
+					top: 50%;
+					inset-inline-start: 0;
+					inset-inline-end: 0;
+					color: $white;
+					font-size: rem(26px);
+					font-weight: $font-weight-semibold;
+					line-height: rem(26px);
+					margin-top: rem(-13px);
+					text-align: center;
+				}
+			}
+		}
+	}
+}

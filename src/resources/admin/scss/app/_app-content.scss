@@ -1,0 +1,52 @@
+.app-content {
+	margin-inline-start: $app-sidebar-width;
+	padding: $app-content-padding-y $app-content-padding-x;
+	
+	& .app-content-container {
+		margin: (-$app-content-padding-y) (-$app-content-padding-x);
+		padding: $app-content-padding-y $app-content-padding-x;
+		
+		@include media-breakpoint-down(lg) {
+			margin: (-$app-content-padding-y-sm) (-$app-content-padding-x-sm);
+			padding: $app-content-padding-y-sm $app-content-padding-x-sm;
+		}
+	}
+	& .app-content-margin {
+		margin: (-$app-content-padding-y) (-$app-content-padding-x);
+		
+		@include media-breakpoint-down(lg) {
+			margin: (-$app-content-padding-y-sm) (-$app-content-padding-x-sm);
+		}
+	}
+	& .app-content-padding {
+		padding: $app-content-padding-y $app-content-padding-x;
+		
+		@include media-breakpoint-down(lg) {
+			padding: $app-content-padding-y-sm $app-content-padding-x-sm;
+		}
+	}
+	& .app-content-padding-x {
+		padding-left: $app-content-padding-x;
+		padding-right: $app-content-padding-x;
+		
+		@include media-breakpoint-down(lg) {
+			padding-left: $app-content-padding-x-sm;
+			padding-right: $app-content-padding-x-sm;
+		}
+	}
+	
+	& .app-content-padding-y {
+		padding-top: $app-content-padding-y;
+		padding-bottom: $app-content-padding-y;
+		
+		@include media-breakpoint-down(lg) {
+			padding-top: $app-content-padding-y-sm;
+			padding-bottom: $app-content-padding-y-sm;
+		}
+	}
+	
+	@include media-breakpoint-down(lg) {
+		margin-inline-start: 0;
+		padding: $app-content-padding-y-sm $app-content-padding-x-sm;
+	}
+}

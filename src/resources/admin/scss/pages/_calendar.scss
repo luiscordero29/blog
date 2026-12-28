@@ -1,0 +1,75 @@
+.calendar {
+	height: 100%;
+	display: flex;
+	gap: $spacer * 1.25;
+	padding: $spacer * 1.25;
+	
+	@include media-breakpoint-down(lg) {
+		padding: $spacer;
+	}
+	
+	& .calendar-body {
+		flex: 1;
+		height: 100%;
+		
+		& .fc {
+			height: 100%;
+			
+			& .fc-head-container  {
+				& th {
+					border-bottom-width: 0;
+				}
+			}
+			& .fc-view table.table-bordered {
+				border: none;
+			}
+			& .fc-daygrid-event,
+			& .fc-timegrid-event, 
+			& .fc-timegrid-more-link {
+				border-radius: $border-radius;
+				padding-left: $spacer * .25;
+				padding-right: $spacer * .25;
+			}
+			& table {
+				background: var(--#{$prefix}component-bg);
+				border-radius: $border-radius-lg;
+				font-weight: $font-weight-semibold;
+				font-size: $font-size-sm;
+				
+				& thead,
+				& tbody {
+					& tr {
+						& th,
+						& td {
+							&:first-child {
+								border-inline-start-width: 0 !important;
+							}
+							&:last-child {
+								border-inline-end-width: 0 !important;
+							}
+						}
+					}
+				}
+				& .fc-head-container  {
+					border: none;
+				}
+			}
+		}
+	}
+	& .calendar-sidebar {
+		width: rem(230px);
+		
+		@include media-breakpoint-down(lg) {
+			display: none;
+		}
+	}
+}
+
+
+@if $enable-dark-mode {
+  @include color-mode(dark, true) {
+  	.calendar {
+  		background: rgba($gray-800, .5);
+  	}
+  }
+}

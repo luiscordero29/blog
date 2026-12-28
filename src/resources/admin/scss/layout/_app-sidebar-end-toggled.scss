@@ -1,0 +1,14 @@
+.app-sidebar-end-toggled {
+	& .app-sidebar-end {
+		&.app-sidebar {
+			@include media-breakpoint-up(lg) {
+				inset-inline-end: 0;
+			}
+		}
+	}
+	& .app-content {
+		@include media-breakpoint-up(lg) {
+			margin-inline-end: $app-sidebar-width;
+		}
+	}
+}

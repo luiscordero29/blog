@@ -1,0 +1,16 @@
+.app-with-top-nav {
+	@include media-breakpoint-up(lg) {
+		padding-top: $app-header-height + $app-top-nav-height;
+	}
+	
+	& .app-sidebar {
+		@include media-breakpoint-up(lg) {
+			padding-top: $app-header-height + $app-top-nav-height;
+		}
+	}
+	&.app-header-fixed {
+		@include media-breakpoint-up(lg) {
+			padding-top: $app-header-height + $app-top-nav-height;
+		}
+	}
+}

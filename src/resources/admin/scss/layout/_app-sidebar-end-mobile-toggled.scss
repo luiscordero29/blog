@@ -1,0 +1,23 @@
+$app-sidebar-width: 300px;
+// ANIMATION - sidebar slide in
+@keyframes appSidebarEndMobileSlideInEnd { from { inset-inline-end: -$app-sidebar-width; } to { inset-inline-end: 0; } }
+
+// ANIMATION - mobile backdrop
+@keyframes appSidebarEndMobileBackdrop { from { background: transparent; } to { background: $app-sidebar-bg-mobile-backdrop; } }
+
+.app-sidebar-end-mobile-toggled {
+	@include media-breakpoint-down(lg) {
+		& .app-sidebar-end {
+			&.app-sidebar {
+				inset-inline-end: 0;
+				inset-inline-start: auto;
+				animation: appSidebarEndMobileSlideInEnd .2s ease;
+			}
+			&.app-sidebar-mobile-backdrop {
+				display: block;
+				background: $app-sidebar-bg-mobile-backdrop;
+				animation: appSidebarEndMobileBackdrop .2s ease;
+			}
+		}
+	}
+}

@@ -1,0 +1,193 @@
+.gallery-menu-container {
+	min-width: rem(230px);
+}
+.gallery-menu {
+	padding: $spacer;
+	display: flex;
+	flex-direction: column;
+	gap: $spacer * .25;
+	
+	@include media-breakpoint-down(md) {
+		overflow: scroll;
+		border-bottom: 1px solid var(--#{$prefix}border-color);
+		position: sticky;
+		top: $app-header-height;
+		display: flex;
+		flex-wrap: nowrap;
+		flex-direction: row;
+	}
+	& .gallery-menu-header {
+		padding: $spacer 0 $spacer * .25;
+		font-weight: $font-weight-bold;
+		font-size: $font-size-base;
+		
+		@include media-breakpoint-down(md) {
+			display: none;
+		}
+	}
+	& .gallery-menu-item {
+		& .gallery-menu-link {
+			padding: $spacer * .35 $spacer * .65;
+			display: flex;
+			align-items: center;
+			gap: $spacer * .65;
+			color: var(--#{$prefix}body-color);
+			font-weight: $font-weight-semibold;
+			text-decoration: none;
+			border-radius: $border-radius;
+			
+			@include media-breakpoint-down(md) {
+				display: block;
+				white-space: nowrap;
+				min-width: rem(90px);
+				text-align: center;
+			}
+			
+			& .fa,
+			& iconify-icon {
+				font-size: $h4-font-size;
+				margin: $spacer * -.25 0;
+				
+				@include media-breakpoint-down(md) {
+					display: block;
+					margin-top: $spacer * .125;
+					margin-bottom: 0;
+				}
+			}
+			&:hover {
+				background: var(--#{$prefix}component-bg);
+				color: var(--#{$prefix}component-color);
+			}
+			&.active {
+				background: var(--#{$prefix}dark);
+				color: var(--#{$prefix}light);
+				font-weight: $font-weight-bold;
+			}
+		}
+	}
+}
+
+.gallery-content-container {
+	width: 100%;
+	
+	@include media-breakpoint-up(md) {
+		border-inline-start: 1px solid var(--#{$prefix}border-color);
+	}
+	
+	& .gallery-content-header {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-bottom: 1px solid var(--#{$prefix}border-color);
+		padding: $spacer * .75 $spacer;
+		
+		@include media-breakpoint-down(md) { 
+			padding-bottom: 0;
+			border-bottom: none;
+		}
+		
+		& .btn-group {
+			max-width: rem(430px);
+			width: 100%;
+			
+			@include media-breakpoint-down(md) { 
+				max-width: rem(300px);
+			}
+			
+			& .btn {
+				--#{$prefix}btn-border-radius: #{$border-radius-lg};
+			}
+		}
+	}
+}
+.gallery {
+	padding: $spacer * 1.5;
+			
+	@include media-breakpoint-down(md) {
+		padding: $spacer;
+	}
+	
+	& + .gallery {
+		border-top: 1px solid var(--#{$prefix}border-color);
+	}
+	& .gallery-title {
+		font-size: $h5-font-size;
+		color: var(--#{$prefix}body-color);
+		font-weight: $font-weight-bold;
+		margin-bottom: $spacer;
+		
+		& a {
+			color: var(--#{$prefix}body-color);
+			text-decoration: none;
+			
+			& i {
+				font-size: $font-size-base;
+				color: rgba(var(--#{$prefix}body-color-rgb), .5);
+				margin-inline-start: rem(5px);
+			}
+		}
+		& small {
+			display: block;
+			color: var(--#{$prefix}secondary);
+			font-size: $font-size-base;
+			font-weight: $font-weight-semibold;
+		}
+	}
+	& .gallery-image-list {
+		list-style-type: none;
+		margin: $spacer * -.125;
+		padding: 0;
+	
+		@include clearfix();
+	
+		& > li {
+			position: relative;
+			padding-top: 12.5%;
+			width: 16.6667%;
+			float: left;
+			
+			:dir(rtl) & {
+				float: right;
+			}
+		
+			@include media-breakpoint-down(lg) { 
+				width: 25%;
+				padding-top: 18.75%;
+			}
+			@include media-breakpoint-down(md) {
+				width: 33.33%;
+				padding-top: 33.33%;
+			}
+			&:hover {
+				z-index: 10;
+			}
+			& a {
+				position: absolute;
+				inset-inline-start: $spacer * .125;
+				inset-inline-end: $spacer * .125;
+				bottom: $spacer * .125;
+				top: $spacer * .125;
+				overflow: hidden;
+				background: var(--#{$prefix}dark);
+				transition: all .2s ease-in-out;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				
+				@include media-breakpoint-up(lg) {
+					&:hover {
+						inset-inline-start: $spacer * -.5;
+						inset-inline-end: $spacer * -.5;
+						top: $spacer * -.5;
+						bottom: $spacer * -.5;
+					}
+				}
+			}
+			& img,
+			& .img {
+				width: 100%;
+				height: 100%;
+			}
+		}
+	}
+}
