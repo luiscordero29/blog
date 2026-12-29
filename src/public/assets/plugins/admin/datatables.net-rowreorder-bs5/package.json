@@ -1,0 +1,59 @@
+{
+    "name": "datatables.net-rowreorder-bs5",
+    "description": "RowReorder for DataTables with styling for [Bootstrap5](https://getbootstrap.com/)",
+    "main": "./js/rowReorder.bootstrap5.js",
+    "module": "./js/rowReorder.bootstrap5.mjs",
+    "style": "./css/rowReorder.bootstrap5.css",
+    "types": "./types/rowReorder.bootstrap5.d.ts",
+    "version": "2.1.1",
+    "files": [
+        "js",
+        "css",
+        "types"
+    ],
+    "keywords": [
+        "RowReorder",
+        "Row Reordering",
+        "Bootstrap",
+        "Bootstrap5",
+        "Datatables",
+        "table",
+        "filter",
+        "sort"
+    ],
+    "dependencies": {
+        "datatables.net-rowreorder": "2.1.1",
+        "datatables.net-bs5": "^3.1"
+    },
+    "author": {
+        "name": "SpryMedia Ltd",
+        "url": "http://datatables.net"
+    },
+    "homepage": "https://datatables.net",
+    "bugs": "https://datatables.net/forums",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DataTables/RowReorder.git"
+    },
+    "exports": {
+        ".": {
+            "types": "./types/rowReorder.bootstrap5.d.ts",
+            "style": "./css/rowReorder.bootstrap5.css",
+            "import": "./js/rowReorder.bootstrap5.mjs",
+            "require": "./js/rowReorder.bootstrap5.js",
+            "default": "./js/rowReorder.bootstrap5.mjs"
+        },
+        "./js/*": "./js/*",
+        "./css": {
+            "types": "./types/css.d.ts",
+            "default": "./css/rowReorder.bootstrap5.css"
+        },
+        "./css/*": {
+            "types": "./types/css.d.ts",
+            "default": "./css/*"
+        },
+        "./package.json": "./package.json"
+    },
+    "sideEffects": true
+}

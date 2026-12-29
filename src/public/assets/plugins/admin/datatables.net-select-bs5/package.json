@@ -1,0 +1,59 @@
+{
+    "name": "datatables.net-select-bs5",
+    "description": "Select for DataTables with styling for [Bootstrap5](https://getbootstrap.com/)",
+    "main": "./js/select.bootstrap5.js",
+    "module": "./js/select.bootstrap5.mjs",
+    "style": "./css/select.bootstrap5.css",
+    "types": "./types/select.bootstrap5.d.ts",
+    "version": "4.1.1",
+    "files": [
+        "js",
+        "css",
+        "types"
+    ],
+    "keywords": [
+        "select",
+        "selection",
+        "Bootstrap",
+        "Bootstrap5",
+        "Datatables",
+        "table",
+        "filter",
+        "sort"
+    ],
+    "dependencies": {
+        "datatables.net-select": "4.1.1",
+        "datatables.net-bs5": "^3.1"
+    },
+    "author": {
+        "name": "SpryMedia Ltd",
+        "url": "http://datatables.net"
+    },
+    "homepage": "https://datatables.net",
+    "bugs": "https://datatables.net/forums",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DataTables/Select.git"
+    },
+    "exports": {
+        ".": {
+            "types": "./types/select.bootstrap5.d.ts",
+            "style": "./css/select.bootstrap5.css",
+            "import": "./js/select.bootstrap5.mjs",
+            "require": "./js/select.bootstrap5.js",
+            "default": "./js/select.bootstrap5.mjs"
+        },
+        "./js/*": "./js/*",
+        "./css": {
+            "types": "./types/css.d.ts",
+            "default": "./css/select.bootstrap5.css"
+        },
+        "./css/*": {
+            "types": "./types/css.d.ts",
+            "default": "./css/*"
+        },
+        "./package.json": "./package.json"
+    },
+    "sideEffects": true
+}

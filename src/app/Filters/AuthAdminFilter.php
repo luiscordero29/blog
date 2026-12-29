@@ -25,11 +25,21 @@ class AuthAdminFilter implements FilterInterface
      */
     public function before(RequestInterface $request, $arguments = null)
     {
+        $route_login = 'admin.auth.index';
+        if (!session()->has('author')) {
+            return redirect()->route($route_login);
+        }
         $author = session()->get('author');
         $author = jwt_decode($author);
+        // Remenber
+        $expiresAt = $author->expires_at;
+        if (!$expiresAt || time() >= $expiresAt) {
+            session()->destroy();
+            return redirect()->route($route_login);
+        }
         // Validar si tiene permisos de Administrador para dejarlo logear cuando vea los perfiles
         if (!$author->logged_in) {
-            return redirect()->to('/admin/login');
+            return redirect()->route($route_login);
         }
     }
 

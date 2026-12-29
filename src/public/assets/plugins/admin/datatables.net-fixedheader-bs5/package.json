@@ -1,0 +1,60 @@
+{
+    "name": "datatables.net-fixedheader-bs5",
+    "description": "FixedHeader for DataTables with styling for [Bootstrap5](https://getbootstrap.com/)",
+    "main": "./js/fixedHeader.bootstrap5.js",
+    "module": "./js/fixedHeader.bootstrap5.mjs",
+    "style": "./css/fixedHeader.bootstrap5.css",
+    "types": "./types/fixedHeader.bootstrap5.d.ts",
+    "version": "5.1.2",
+    "files": [
+        "js",
+        "css",
+        "types"
+    ],
+    "keywords": [
+        "FixedHeader",
+        "Fixed Headers",
+        "Sticky",
+        "Bootstrap",
+        "Bootstrap5",
+        "Datatables",
+        "table",
+        "filter",
+        "sort"
+    ],
+    "dependencies": {
+        "datatables.net-fixedheader": "5.1.2",
+        "datatables.net-bs5": "^3.1"
+    },
+    "author": {
+        "name": "SpryMedia Ltd",
+        "url": "http://datatables.net"
+    },
+    "homepage": "https://datatables.net",
+    "bugs": "https://datatables.net/forums",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DataTables/FixedHeader.git"
+    },
+    "exports": {
+        ".": {
+            "types": "./types/fixedHeader.bootstrap5.d.ts",
+            "style": "./css/fixedHeader.bootstrap5.css",
+            "import": "./js/fixedHeader.bootstrap5.mjs",
+            "require": "./js/fixedHeader.bootstrap5.js",
+            "default": "./js/fixedHeader.bootstrap5.mjs"
+        },
+        "./js/*": "./js/*",
+        "./css": {
+            "types": "./types/css.d.ts",
+            "default": "./css/fixedHeader.bootstrap5.css"
+        },
+        "./css/*": {
+            "types": "./types/css.d.ts",
+            "default": "./css/*"
+        },
+        "./package.json": "./package.json"
+    },
+    "sideEffects": true
+}

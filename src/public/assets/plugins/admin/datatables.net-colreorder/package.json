@@ -1,0 +1,45 @@
+{
+    "name": "datatables.net-colreorder",
+    "description": "ColReorder for DataTables",
+    "main": "./js/dataTables.colReorder.js",
+    "module": "./js/dataTables.colReorder.mjs",
+    "types": "./types/types.d.ts",
+    "version": "3.1.3",
+    "files": [
+        "js",
+        "types"
+    ],
+    "keywords": [
+        "ColReorder",
+        "Reorder",
+        "Datatables",
+        "table",
+        "filter",
+        "sort"
+    ],
+    "dependencies": {
+        "datatables.net": "^3.1"
+    },
+    "author": {
+        "name": "SpryMedia Ltd",
+        "url": "http://datatables.net"
+    },
+    "homepage": "https://datatables.net",
+    "bugs": "https://datatables.net/forums",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DataTables/ColReorder.git"
+    },
+    "exports": {
+        ".": {
+            "types": "./types/types.d.ts",
+            "import": "./js/dataTables.colReorder.mjs",
+            "require": "./js/dataTables.colReorder.js",
+            "default": "./js/dataTables.colReorder.mjs"
+        },
+        "./js/*": "./js/*",
+        "./package.json": "./package.json"
+    },
+    "sideEffects": true
+}

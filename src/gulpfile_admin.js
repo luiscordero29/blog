@@ -1,24 +1,3 @@
-/*
-	TASK LIST
-	------------------
-	01. gulp fonts
-	02. gulp jsDemo
-	03. gulp jsVendor
-	04. gulp jsApp
-	05. gulp data
-  06. gulp plugins
-	07. gulp cssVendor
-	08. gulp 
-	09. gulp apple
-	10. gulp material
-	11. gulp transparent
-	12. gulp google
-	13. gulp facebook
-	14. gulp allHtml
-	15. gulp allCss
-*/
-
-
 import gulp from 'gulp';
 import * as dartSass from 'sass';
 import gulpSass from 'gulp-sass';
@@ -26,27 +5,26 @@ import minifyCSS from'gulp-clean-css';
 import concat from'gulp-concat';
 import sourcemaps from'gulp-sourcemaps';
 import livereload from'gulp-livereload';
-import connect from'gulp-connect';
 import uglify from'gulp-uglify';
 import rename from'gulp-rename';
-import fileinclude from'gulp-file-include';
 import autoprefixer from'gulp-autoprefixer';
 import copy from 'gulp-copy';
-import insert from 'gulp-insert';
 
-const sass     = gulpSass(dartSass);
-const distPath = '../template';
+const sass      = gulpSass(dartSass);
+const distPath  = './public';
+const theme     = 'admin';
+const srcPath   = './resources/' + theme;
 
 export function fonts() {
 	gulp.src(['node_modules/bootstrap-icons/font/fonts/**'])
-		.pipe(copy(distPath + '/assets/webfonts/', { prefix: 4 }));
+		.pipe(copy(distPath + '/assets/css/'+ theme +'/fonts', { prefix: 4 }));
 	return gulp.src(['node_modules/@fortawesome/fontawesome-free/webfonts/**'])
-		.pipe(copy(distPath + '/assets/webfonts/', { prefix: 4 }));
+		.pipe(copy(distPath + '/assets/css/webfonts/'+ theme +'/', { prefix: 4 }));
 };
 
 export function jsDemo() {
-	return gulp.src('js/demo/*')
-		.pipe(copy(distPath + '/assets/js/demo/', { prefix: 3 }))
+	return gulp.src(srcPath + '/js/demo/*')
+		.pipe(copy(distPath + '/assets/js/demo/'+ theme +'/', { prefix: 4 }))
 		.pipe(livereload());
 };
 
@@ -62,24 +40,18 @@ export function jsVendor() {
 		.pipe(sourcemaps.init())
 		.pipe(concat('vendor.min.js'))
 		.pipe(sourcemaps.write())
-		.pipe(gulp.dest(distPath + '/assets/js/'))
+		.pipe(gulp.dest(distPath + '/assets/js/'+ theme +'/'))
 		.pipe(livereload())
 };
 
 export function jsApp() {
 	return gulp.src([
-			'js/app.js',
+			srcPath + '/js/app.js',
 		])
 		.pipe(uglify())
     .pipe(rename('app.min.js'))  
-		.pipe(gulp.dest(distPath + '/assets/js/'))
+		.pipe(gulp.dest(distPath + '/assets/js/'+ theme +'/'))
 		.pipe(livereload())
-};
-
-export function data() {
-	return gulp.src(['data/**'])
-		.pipe(copy(distPath + '/assets/data', { prefix: 1 }))
-		.pipe(livereload());
 };
 
 export function plugins() {
@@ -172,7 +144,7 @@ export function plugins() {
 		'node_modules/switchery/**',
 		'node_modules/tag-it/**',
 		'node_modules/x-editable-bs4/**'
-	], { base: './node_modules/' }).pipe(copy(distPath + '/assets/plugins', { prefix: 1 }));
+	], { base: './node_modules/' }).pipe(copy(distPath + '/assets/plugins/'+ theme +'/', { prefix: 1 }));
 };
 
 export function cssVendor() {
@@ -183,155 +155,44 @@ export function cssVendor() {
 		'node_modules/pace-js/themes/black/pace-theme-flash.css',
 		'node_modules/perfect-scrollbar/css/perfect-scrollbar.css'
 	])
-	.pipe(sass())
 	.pipe(concat('vendor.min.css'))
-	.pipe(minifyCSS({debug: true}, (details) => {
-		console.log(`${details.name}: ${details.stats.originalSize}`);
-		console.log(`${details.name}: ${details.stats.minifiedSize}`);
-	}))
-	.pipe(gulp.dest(distPath + '/assets/css/'))
+	.pipe(minifyCSS())
+	.pipe(gulp.dest(distPath + '/assets/css/'+ theme +'/'))
 	.pipe(livereload());
 };
 
-export function cssImg(theme) {
-	return function cssImgTask() {
-		return gulp.src([ 'scss/'+ theme +'/images/**' ])
-			.pipe(copy(distPath + '/assets/css/'+ theme +'/images', { prefix: 3 }));
-	}
+export function cssImg() {
+	return gulp.src([ srcPath + '/scss/images/**' ])
+		.pipe(copy(distPath + '/assets/css/'+ theme +'/images', { prefix: 4 }));
 };
 
-export function cssApp(theme) {
-	return function cssAppTask() {
-		return gulp.src([
-			'scss/'+ theme +'/styles.scss'
-		])
-		.pipe(sourcemaps.init())
-		.pipe(sass({ includePaths: ['node_modules'] }).on('error', sass.logError))
-		.pipe(concat('app.min.css'))
-		.pipe(autoprefixer())
-		.pipe(minifyCSS())
-		.pipe(sourcemaps.write('.'))
-		.pipe(gulp.dest(distPath + '/assets/css/'+ theme +'/'))
-		.pipe(livereload());
-	}
+export function cssApp() {
+	return gulp.src([
+		srcPath + '/scss/styles.scss'
+	])
+	.pipe(sourcemaps.init())
+	.pipe(sass({ includePaths: ['node_modules'] }).on('error', sass.logError))
+	.pipe(concat('app.min.css'))
+	.pipe(autoprefixer())
+	.pipe(minifyCSS())
+	.pipe(sourcemaps.write('.'))
+	.pipe(gulp.dest(distPath + '/assets/css/'+ theme +'/'))
+	.pipe(livereload());
 };
 
-export function watch(theme) {
-	let folder = (theme == 'default') ? 'html' : theme;
-	
-	return function watchTask() {
-		livereload.listen();
-		gulp.watch('html/**/**/*.html', gulp.series(html(theme, 'html', '/template_'+ folder)));
-		gulp.watch('html-startup/**/*.html', gulp.series(html(theme, 'html-startup', '/template_'+ folder +'_startup')));
-		gulp.watch('scss/'+ theme +'/**/*.scss', gulp.series(cssApp(theme)));
-		gulp.watch('js/**/*.js', gulp.series([jsApp, jsDemo]));
-		gulp.watch('data/**/*.json', gulp.series([data]));
-	}
+export function watch() {
+	livereload.listen();
+	gulp.watch(srcPath + '/scss/**/*.scss', gulp.series(cssApp));
+	gulp.watch(srcPath + '/js/**/*.js', gulp.series(jsApp, jsDemo));
 };
-
-export function webserver(name, distFolder) {
-	return function serverTask() {
-		connect.server({
-			name: 'Color Admin - ' + name,
-			root: [distPath, distPath + distFolder + '/'],
-			port: 8000,
-			livereload: true,
-			fallback: 'index.html'
-		});
-	}
-};
-
-export function html(theme, srcFolder, distFolder) {
-	return function htmlTask() {
-		return gulp.src(['./' + srcFolder + '/*.html'])
-			.pipe(fileinclude({
-				prefix: '@@',
-				basepath: '@file',
-				rootPath: './',
-				context: { theme: theme }
-			}))
-			.pipe(gulp.dest(distPath + '/' + distFolder))
-			.pipe(livereload());
-	}
-}
-
-const cssDefault        = cssApp('default');
-const cssDefaultImg     = cssImg('default');
-const cssApple          = cssApp('apple');
-const cssAppleImg       = cssImg('apple');
-const cssMaterial       = cssApp('material');
-const cssMaterialImg    = cssImg('material');
-const cssTransparent    = cssApp('transparent');
-const cssTransparentImg = cssImg('transparent');
-const cssGoogle         = cssApp('google');
-const cssGoogleImg      = cssImg('google');
-const cssFacebook       = cssApp('facebook');
-const cssFacebookImg    = cssImg('facebook');
-
-const htmlDefault            = html('default',     'html',         '/template_html');
-const htmlDefaultStartup     = html('default',     'html-startup', '/template_html_startup');
-const htmlApple              = html('apple',       'html',         '/template_apple');
-const htmlAppleStartup       = html('apple',       'html-startup', '/template_apple_startup');
-const htmlMaterial           = html('material',    'html',         '/template_material');
-const htmlMaterialStartup    = html('material',    'html-startup', '/template_material_startup');
-const htmlTransparent        = html('transparent', 'html',         '/template_transparent');
-const htmlTransparentStartup = html('transparent', 'html-startup', '/template_transparent_startup');
-const htmlGoogle             = html('google',      'html',         '/template_google');
-const htmlGoogleStartup      = html('google',      'html-startup', '/template_google_startup');
-const htmlFacebook           = html('facebook',    'html',         '/template_facebook');
-const htmlFacebookStartup    = html('facebook',    'html-startup', '/template_facebook_startup');
-
-const webserverDefault            = webserver('Default',             '/template_html');
-const webserverDefaultStartup     = webserver('Default Startup',     '/template_html_startup');
-const webserverApple              = webserver('Apple',               '/template_apple');
-const webserverAppleStartup       = webserver('Apple Startup',       '/template_apple_startup');
-const webserverMaterial           = webserver('Material',            '/template_material');
-const webserverMaterialStartup    = webserver('Material Startup',    '/template_material_startup');
-const webserverTransparent        = webserver('Transparent',         '/template_transparent');
-const webserverTransparentStartup = webserver('Transparent Startup', '/template_transparent_startup');
-const webserverGoogle             = webserver('Google',              '/template_google');
-const webserverGoogleStartup      = webserver('Google Startup',      '/template_google_startup');
-const webserverFacebook           = webserver('Facebook',            '/template_facebook');
-const webserverFacebookStartup    = webserver('Facebook Startup',    '/template_facebook_startup');
-
-const watchDefault     = watch('default');
-const watchApple       = watch('apple');
-const watchMaterial    = watch('material');
-const watchTransparent = watch('transparent');
-const watchGoogle      = watch('google');
-const watchFacebook    = watch('facebook');
 
 export default gulp.series(
-	htmlDefault, htmlDefaultStartup, cssVendor, cssDefault, cssDefaultImg, jsVendor, jsApp, jsDemo, data, fonts, 
-	gulp.parallel(watchDefault, webserverDefault)
+	cssVendor,
+	cssApp,
+	cssImg,
+	fonts,
+	plugins,
+	jsVendor,
+	jsApp,
+	jsDemo,
 );
-export const apple = gulp.series(
-	htmlApple, htmlAppleStartup, cssVendor, cssApple, cssAppleImg, jsVendor, jsApp, jsDemo, data, fonts, 
-	gulp.parallel(watchApple, webserverApple)
-);
-export const material = gulp.series(
-	htmlMaterial, htmlMaterialStartup, cssVendor, cssMaterial, cssMaterialImg, jsVendor, jsApp, jsDemo, data, fonts, 
-	gulp.parallel(watchMaterial, webserverMaterial)
-);
-export const transparent = gulp.series(
-	htmlTransparent, htmlTransparentStartup, cssVendor, cssTransparent, cssTransparentImg, jsVendor, jsApp, jsDemo, data, fonts, 
-	gulp.parallel(watchTransparent, webserverTransparent)
-);
-export const google = gulp.series(
-	htmlGoogle, htmlGoogleStartup, cssVendor, cssGoogle, cssGoogleImg, jsVendor, jsApp, jsDemo, data, fonts, 
-	gulp.parallel(watchGoogle, webserverGoogle)
-);
-export const facebook = gulp.series(
-	htmlFacebook, htmlFacebookStartup, cssVendor, cssFacebook, cssFacebookImg, jsVendor, jsApp, jsDemo, data, fonts, 
-	gulp.parallel(watchFacebook, webserverFacebook)
-);
-
-export const allHtml = gulp.series(
-	htmlDefault, htmlApple, htmlMaterial, htmlTransparent, htmlGoogle, htmlFacebook, 
-	htmlDefaultStartup, htmlAppleStartup, htmlMaterialStartup, htmlTransparentStartup, htmlGoogleStartup, htmlFacebookStartup
-);
-export const allCss = gulp.series(
-	cssDefault, cssDefaultImg, cssApple, cssAppleImg, cssMaterial, cssMaterialImg,
-	cssTransparent, cssTransparentImg, cssGoogle, cssGoogleImg, cssFacebook, cssFacebookImg
-);
-

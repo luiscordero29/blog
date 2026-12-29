@@ -1,0 +1,61 @@
+{
+    "name": "datatables.net-keytable-bs5",
+    "description": "KeyTable for DataTables with styling for [Bootstrap5](https://getbootstrap.com/)",
+    "main": "./js/keyTable.bootstrap5.js",
+    "module": "./js/keyTable.bootstrap5.mjs",
+    "style": "./css/keyTable.bootstrap5.css",
+    "types": "./types/keyTable.bootstrap5.d.ts",
+    "version": "3.1.2",
+    "files": [
+        "js",
+        "css",
+        "types"
+    ],
+    "keywords": [
+        "KeyTable",
+        "Excel",
+        "keyboard",
+        "Spreadsheet",
+        "Bootstrap",
+        "Bootstrap5",
+        "Datatables",
+        "table",
+        "filter",
+        "sort"
+    ],
+    "dependencies": {
+        "datatables.net-keytable": "3.1.2",
+        "datatables.net-bs5": "^3.1"
+    },
+    "author": {
+        "name": "SpryMedia Ltd",
+        "url": "http://datatables.net"
+    },
+    "homepage": "https://datatables.net",
+    "bugs": "https://datatables.net/forums",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DataTables/KeyTable.git"
+    },
+    "exports": {
+        ".": {
+            "types": "./types/keyTable.bootstrap5.d.ts",
+            "style": "./css/keyTable.bootstrap5.css",
+            "import": "./js/keyTable.bootstrap5.mjs",
+            "require": "./js/keyTable.bootstrap5.js",
+            "default": "./js/keyTable.bootstrap5.mjs"
+        },
+        "./js/*": "./js/*",
+        "./css": {
+            "types": "./types/css.d.ts",
+            "default": "./css/keyTable.bootstrap5.css"
+        },
+        "./css/*": {
+            "types": "./types/css.d.ts",
+            "default": "./css/*"
+        },
+        "./package.json": "./package.json"
+    },
+    "sideEffects": true
+}

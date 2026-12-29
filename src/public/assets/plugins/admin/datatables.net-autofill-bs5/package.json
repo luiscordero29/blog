@@ -1,0 +1,59 @@
+{
+    "name": "datatables.net-autofill-bs5",
+    "description": "AutoFill for DataTables with styling for [Bootstrap5](https://getbootstrap.com/)",
+    "main": "./js/autoFill.bootstrap5.js",
+    "module": "./js/autoFill.bootstrap5.mjs",
+    "style": "./css/autoFill.bootstrap5.css",
+    "types": "./types/autoFill.bootstrap5.d.ts",
+    "version": "3.1.4",
+    "files": [
+        "js",
+        "css",
+        "types"
+    ],
+    "keywords": [
+        "AutoFill",
+        "Excel",
+        "Bootstrap",
+        "Bootstrap5",
+        "Datatables",
+        "table",
+        "filter",
+        "sort"
+    ],
+    "dependencies": {
+        "datatables.net-autofill": "3.1.4",
+        "datatables.net-bs5": "^3.1"
+    },
+    "author": {
+        "name": "SpryMedia Ltd",
+        "url": "http://datatables.net"
+    },
+    "homepage": "https://datatables.net",
+    "bugs": "https://datatables.net/forums",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DataTables/AutoFill.git"
+    },
+    "exports": {
+        ".": {
+            "types": "./types/autoFill.bootstrap5.d.ts",
+            "style": "./css/autoFill.bootstrap5.css",
+            "import": "./js/autoFill.bootstrap5.mjs",
+            "require": "./js/autoFill.bootstrap5.js",
+            "default": "./js/autoFill.bootstrap5.mjs"
+        },
+        "./js/*": "./js/*",
+        "./css": {
+            "types": "./types/css.d.ts",
+            "default": "./css/autoFill.bootstrap5.css"
+        },
+        "./css/*": {
+            "types": "./types/css.d.ts",
+            "default": "./css/*"
+        },
+        "./package.json": "./package.json"
+    },
+    "sideEffects": true
+}

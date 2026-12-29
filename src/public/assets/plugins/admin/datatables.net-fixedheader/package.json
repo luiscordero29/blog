@@ -1,0 +1,46 @@
+{
+    "name": "datatables.net-fixedheader",
+    "description": "FixedHeader for DataTables",
+    "main": "./js/dataTables.fixedHeader.js",
+    "module": "./js/dataTables.fixedHeader.mjs",
+    "types": "./types/types.d.ts",
+    "version": "5.1.2",
+    "files": [
+        "js",
+        "types"
+    ],
+    "keywords": [
+        "FixedHeader",
+        "Fixed Headers",
+        "Sticky",
+        "Datatables",
+        "table",
+        "filter",
+        "sort"
+    ],
+    "dependencies": {
+        "datatables.net": "^3.1"
+    },
+    "author": {
+        "name": "SpryMedia Ltd",
+        "url": "http://datatables.net"
+    },
+    "homepage": "https://datatables.net",
+    "bugs": "https://datatables.net/forums",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DataTables/FixedHeader.git"
+    },
+    "exports": {
+        ".": {
+            "types": "./types/types.d.ts",
+            "import": "./js/dataTables.fixedHeader.mjs",
+            "require": "./js/dataTables.fixedHeader.js",
+            "default": "./js/dataTables.fixedHeader.mjs"
+        },
+        "./js/*": "./js/*",
+        "./package.json": "./package.json"
+    },
+    "sideEffects": true
+}

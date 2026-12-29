@@ -66,13 +66,19 @@ class AuthAdmin extends BaseController
             return redirect()->back()->with('error', $message);
         }
 
-        // Evita reutilizar el identificador de sesión anterior al login.
+        $remember = $this->request->getPost('remember');
+
+        $duration = $remember
+            ? 60 * 60 * 24 * 30
+            : 60 * 60 * 2;
+
         session()->regenerate(true);
 
         $payloadAuthor = [
             'author_id'   => $author['author_id'],
             'author_name' => $author['display_name'],
             'logged_in'   => true,
+            'expires_at' => time() + $duration,
         ];
 
         $this->log['action'] = 'payloadAuthor';
@@ -93,13 +99,14 @@ class AuthAdmin extends BaseController
         $this->log['log'] = '';
         logger('info', $this->log);
 
-        return redirect()->to('/admin');
+        $message = 'Welcome back, ' . $author['display_name'] . '!';
+
+        return redirect()->route('admin.home')->with('success', $message);
     }
 
     public function logout()
     {
         session()->destroy();
-
-        return redirect()->to('/admin/login');
+        return redirect()->route('admin.auth.index');
     }
 }

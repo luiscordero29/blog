@@ -13,6 +13,7 @@ import copy from 'gulp-copy';
 const sass      = gulpSass(dartSass);
 const distPath  = './public';
 const theme     = 'blog';
+const srcPath   = './resources/' + theme;
 
 export function cssVendor() {
   return gulp.src([
@@ -30,7 +31,7 @@ export function cssVendor() {
 
 export function cssApp() {
 	return gulp.src([
-		'./resources/scss/styles.scss'
+		srcPath + '/scss/styles.scss'
 	])
 	.pipe(sourcemaps.init())
 	.pipe(sass({ includePaths: ['node_modules'] }).on('error', sass.logError))
@@ -46,7 +47,7 @@ export function fonts() {
 	gulp.src(['node_modules/bootstrap-icons/font/fonts/**'])
 		.pipe(copy(distPath + '/assets/css/'+ theme +'/fonts', { prefix: 4 }));
 	return gulp.src(['node_modules/@fortawesome/fontawesome-free/webfonts/**'])
-		.pipe(copy(distPath + '/assets/css/webfonts', { prefix: 4 }));
+		.pipe(copy(distPath + '/assets/css/webfonts/'+ theme +'/', { prefix: 4 }));
 };
 
 export function plugins() {
@@ -59,7 +60,7 @@ export function plugins() {
 		'node_modules/jquery/**',
 		'node_modules/bootstrap/dist/**',
 		'node_modules/js-cookie/**',
-	], { base: './node_modules/' }).pipe(copy(distPath + '/assets/plugins', { prefix: 1 }));
+	], { base: './node_modules/' }).pipe(copy(distPath + '/assets/plugins/'+ theme +'/', { prefix: 1 }));
 };
 
 export function jsVendor() {
@@ -79,7 +80,7 @@ export function jsVendor() {
 
 export function jsApp() {
 	return gulp.src([
-			'./resources/js/app.js',
+			srcPath + '/js/app.js',
 		])
 		.pipe(uglify())
     .pipe(rename('app.min.js'))  

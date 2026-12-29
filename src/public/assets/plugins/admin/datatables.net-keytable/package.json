@@ -1,0 +1,47 @@
+{
+    "name": "datatables.net-keytable",
+    "description": "KeyTable for DataTables",
+    "main": "./js/dataTables.keyTable.js",
+    "module": "./js/dataTables.keyTable.mjs",
+    "types": "./types/types.d.ts",
+    "version": "3.1.2",
+    "files": [
+        "js",
+        "types"
+    ],
+    "keywords": [
+        "KeyTable",
+        "Excel",
+        "keyboard",
+        "Spreadsheet",
+        "Datatables",
+        "table",
+        "filter",
+        "sort"
+    ],
+    "dependencies": {
+        "datatables.net": "^3.1"
+    },
+    "author": {
+        "name": "SpryMedia Ltd",
+        "url": "http://datatables.net"
+    },
+    "homepage": "https://datatables.net",
+    "bugs": "https://datatables.net/forums",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DataTables/KeyTable.git"
+    },
+    "exports": {
+        ".": {
+            "types": "./types/types.d.ts",
+            "import": "./js/dataTables.keyTable.mjs",
+            "require": "./js/dataTables.keyTable.js",
+            "default": "./js/dataTables.keyTable.mjs"
+        },
+        "./js/*": "./js/*",
+        "./package.json": "./package.json"
+    },
+    "sideEffects": true
+}
