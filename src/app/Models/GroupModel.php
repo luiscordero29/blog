@@ -3,44 +3,62 @@
 namespace App\Models;
 
 use CodeIgniter\Model;
+use Ramsey\Uuid\Uuid;
 
 class GroupModel extends Model
 {
-    protected $table            = 'groups';
-    protected $primaryKey       = 'id';
-    protected $useAutoIncrement = true;
+    protected $table = 'groups';
+    protected $primaryKey = 'group_id';
+    protected $useAutoIncrement = false;
     protected $returnType       = 'array';
-    protected $useSoftDeletes   = false;
-    protected $protectFields    = true;
-    protected $allowedFields    = [];
+    protected $allowedFields    = [
+        'group_id',
+        'group',
+        'created_at',
+    ];
+    protected $beforeInsert     = ['generateGroupId'];
 
-    protected bool $allowEmptyInserts = false;
-    protected bool $updateOnlyChanged = true;
+    protected function generateGroupId(array $data): array
+    {
+        if (empty($data['data']['group_id'])) {
+            $data['data']['group_id'] = Uuid::uuid4()->toString();
+        }
 
-    protected array $casts = [];
-    protected array $castHandlers = [];
+        return $data;
+    }
 
-    // Dates
-    protected $useTimestamps = false;
-    protected $dateFormat    = 'datetime';
-    protected $createdField  = 'created_at';
-    protected $updatedField  = 'updated_at';
-    protected $deletedField  = 'deleted_at';
+    /**
+     * Asigna un autor a un grupo en groups_authors.
+     * Devuelve false si el autor ya pertenece al grupo.
+     */
+    public function addAuthor(string $groupId, string $authorId): bool
+    {
+        $builder = $this->db->table('groups_authors');
 
-    // Validation
-    protected $validationRules      = [];
-    protected $validationMessages   = [];
-    protected $skipValidation       = false;
-    protected $cleanValidationRules = true;
+        $exists = $builder
+            ->where(['group_id' => $groupId, 'author_id' => $authorId])
+            ->countAllResults() > 0;
 
-    // Callbacks
-    protected $allowCallbacks = true;
-    protected $beforeInsert   = [];
-    protected $afterInsert    = [];
-    protected $beforeUpdate   = [];
-    protected $afterUpdate    = [];
-    protected $beforeFind     = [];
-    protected $afterFind      = [];
-    protected $beforeDelete   = [];
-    protected $afterDelete    = [];
+        if ($exists) {
+            return false;
+        }
+
+        return (bool) $this->db->table('groups_authors')->insert([
+            'group_id'  => $groupId,
+            'author_id' => $authorId,
+        ]);
+    }
+
+    /**
+     * Quita un autor de un grupo en groups_authors.
+     * Devuelve false si el autor no pertenecía al grupo.
+     */
+    public function removeAuthor(string $groupId, string $authorId): bool
+    {
+        $builder = $this->db->table('groups_authors');
+
+        $builder->where(['group_id' => $groupId, 'author_id' => $authorId])->delete();
+
+        return $this->db->affectedRows() > 0;
+    }
 }

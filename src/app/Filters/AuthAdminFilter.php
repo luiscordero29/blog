@@ -32,13 +32,15 @@ class AuthAdminFilter implements FilterInterface
         $author = session()->get('author');
         $author = jwt_decode($author);
         // Remenber
-        $expiresAt = $author->expires_at;
+        $expiresAt = $author->expires_at ?? null;
         if (!$expiresAt || time() >= $expiresAt) {
             session()->destroy();
             return redirect()->route($route_login);
         }
-        // Validar si tiene permisos de Administrador para dejarlo logear cuando vea los perfiles
-        if (!$author->logged_in) {
+        // Solo los autores del grupo ADMIN pueden acceder
+        $groups = $author->groups ?? [];
+        if (!in_array('ADMIN', $groups, true)) {
+            session()->destroy();
             return redirect()->route($route_login);
         }
     }

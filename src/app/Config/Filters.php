@@ -35,6 +35,7 @@ class Filters extends BaseFilters
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
         'AuthAdmin' => \App\Filters\AuthAdminFilter::class,
+        'AuthBlog' => \App\Filters\AuthBlogFilter::class,
     ];
 
     /**

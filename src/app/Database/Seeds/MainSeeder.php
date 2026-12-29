@@ -9,5 +9,6 @@ class MainSeeder extends Seeder
     public function run()
     {
         $this->call('AuthorSeeder');
+        $this->call('GroupSeeder');
     }
 }

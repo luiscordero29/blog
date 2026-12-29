@@ -25,7 +25,23 @@ class AuthBlogFilter implements FilterInterface
      */
     public function before(RequestInterface $request, $arguments = null)
     {
-        //
+        $route_login = 'admin.auth.index';
+        if (!session()->has('author')) {
+            return redirect()->route($route_login);
+        }
+        $author = session()->get('author');
+        $author = jwt_decode($author);
+        $expiresAt = $author->expires_at ?? null;
+        if (!$expiresAt || time() >= $expiresAt) {
+            session()->destroy();
+            return redirect()->route($route_login);
+        }
+        // Solo los autores del grupo BLOG pueden acceder
+        $groups = $author->groups ?? [];
+        if (!in_array('BLOG', $groups, true)) {
+            session()->destroy();
+            return redirect()->route($route_login);
+        }
     }
 
     /**

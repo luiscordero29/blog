@@ -74,10 +74,15 @@ class AuthAdmin extends BaseController
 
         session()->regenerate(true);
 
+        $groups = array_column(
+            (new AuthorModel())->getGroups($author['author_id']),
+            'group'
+        );
+
         $payloadAuthor = [
-            'author_id'   => $author['author_id'],
+            'author_id' => $author['author_id'],
             'author_name' => $author['display_name'],
-            'logged_in'   => true,
+            'groups' => $groups,
             'expires_at' => time() + $duration,
         ];
 
